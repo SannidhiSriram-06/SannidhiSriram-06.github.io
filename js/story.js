@@ -19,7 +19,7 @@ if (dl && !calm.matches) {
 
   const scenes = [
     [ // request path
-      base + arrow(170, 48, 235, 48) + arrow(385, 48, 450, 48) + '<path d="M95 76 C95 140 525 140 525 76" class="s-line bad"/>' + note(215, 168, 'frontend calls ML directly: auth and CORS bypassed', 'bad'),
+      base + arrow(170, 48, 235, 48) + arrow(385, 48, 450, 48) + '<path d="M95 76 C95 140 525 140 525 76" class="s-line bad"/>' + note(215, 168, 'the frontend called the ML service directly, skipping auth and CORS', 'bad'),
       base + arrow(170, 48, 235, 48, 'ok') + arrow(385, 48, 450, 48, 'ok') + note(215, 120, 'everything goes through one backend endpoint', 'ok'),
     ],
     [ // bind address
@@ -31,11 +31,11 @@ if (dl && !calm.matches) {
       base + arrow(170, 48, 235, 48, 'ok') + note(215, 120, 'the S3 origin is added to the allow list', 'ok'),
     ],
     [ // pm2
-      base + box(450, 120, 'PM2', 'system Python') + arrow(525, 120, 525, 76, 'bad') + note(215, 168, 'crash: numpy is missing from system Python', 'bad'),
+      base + box(450, 120, 'PM2', 'system Python') + arrow(525, 120, 525, 76, 'bad') + note(215, 168, 'numpy was missing from system Python, so the service stopped', 'bad'),
       base + box(450, 120, 'PM2', 'venv interpreter') + arrow(525, 120, 525, 76, 'ok') + note(215, 168, 'PM2 points at the virtual environment: models load', 'ok'),
     ],
     [ // uploads
-      base + arrow(170, 48, 235, 48) + arrow(385, 48, 450, 48) + note(215, 120, 'a random non-KYC image crashes the flow', 'bad'),
+      base + arrow(170, 48, 235, 48) + arrow(385, 48, 450, 48) + note(215, 120, 'an unrelated (non-KYC) image could stop the flow', 'bad'),
       base + arrow(170, 48, 235, 48, 'ok') + arrow(385, 48, 450, 48, 'ok') + note(215, 120, 'new result path: "Non-KYC Document"', 'ok'),
     ],
   ];
@@ -71,7 +71,7 @@ if (dl && !calm.matches) {
     if (key === shown) return;
     shown = key;
     svg.innerHTML = scenes[i][fixed ? 1 : 0];
-    state.textContent = fixed ? 'After: ' + items[i].term + ' fixed' : 'Before: ' + items[i].term + ' broken';
+    state.textContent = fixed ? 'After the fix: ' + items[i].term : 'Before the fix: ' + items[i].term;
     state.className = 'story-state ' + (fixed ? 'ok' : 'bad');
     lis.forEach((li, k) => li.classList.toggle('is-on', k === i));
   };

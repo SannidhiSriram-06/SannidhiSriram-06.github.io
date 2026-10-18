@@ -97,7 +97,7 @@
         <p class="intro-role">Cloud, DevOps and SRE</p>
         <p class="lede">I'm a final-year B.Tech CSE student at Lovely Professional University (graduating 2027), based in
           Hyderabad.</p>
-        <p class="lede">My projects run on AWS and Azure: Terraform infrastructure, a Vault and Wazuh detection lab, a Kubernetes
+        <p class="lede">I build on AWS and Azure: Terraform infrastructure, a Vault and Wazuh detection lab, a Kubernetes
           GitOps pipeline and an auto-scaling service that replaces failed servers.</p>
         <p class="intro-status">Open to cloud, DevOps and SRE internships and entry-level roles.</p>
         <p class="intro-tools">Terraform, AWS, Azure, Kubernetes, Argo CD, Jenkins, Docker, Prometheus, Grafana, Wazuh, Python</p>
@@ -116,8 +116,8 @@
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <div class="sec-bar" aria-hidden="true"><span><b>02</b> / Projects</span><span class="sec-bar-r">Eight AWS and Azure projects</span></div>
       <h2 id="work-title">Projects</h2>
-      <p class="section-note">Every AWS and Azure resource was torn down after testing to avoid bills, so the evidence
-        is in each repo: screenshots, Terraform and write-ups. Where a project falls short, the text says so. Five projects have an architecture diagram.</p>
+      <p class="section-note">I removed every AWS and Azure resource after testing to avoid bills, so each repository holds the
+        screenshots, Terraform and write-ups. Each project also lists its limits. Five projects have an interactive architecture diagram.</p>
 
       <article class="project project-featured" id="p1">
           <p class="project-meta"><span class="project-num">01</span> AWS, us-east-1 · Terraform</p>
@@ -125,7 +125,7 @@
           <p class="project-hook">Vault and Wazuh on one AWS host: five custom detection rules, 33 alerts mapped to MITRE ATT&amp;CK.</p>
           <div class="project-body">
             <div class="project-text">
-              <p>A single t3.large on AWS, built with Terraform, runs HashiCorp Vault 1.15 and a single-node Wazuh 4.7.5 SIEM in Docker Compose. Vault's AWS secrets engine issues short-lived IAM users on request. Wazuh reads the host's auth log and, through an S3 bucket, AWS CloudTrail.</p><p>I wrote five custom Wazuh rules and ran three simulations on the host: an SSH username spray, a run of unauthorised sudo commands and Vault credential requests. They produced 33 alerts, mapped to MITRE ATT&amp;CK: T1110 for password guessing and spraying, T1548.003 for sudo abuse, and T1078.004 and T1098 for IAM user creation. Separately I checked that a Vault-issued IAM user was deleted when its 900 second lease expired and when I revoked it.</p><p class="limits">It stops short of a real attack. Everything ran from localhost on one host, and CloudTrail takes 5 to 15 minutes to arrive, so those alerts are not instant. The incident-response runbook is written, but I did not run it against the live alerts. Wazuh uses its default credentials and Vault's unseal key sits on the host, so this is a lab and not a pattern to copy.</p>
+              <p>A single t3.large on AWS, built with Terraform, runs HashiCorp Vault 1.15 and a single-node Wazuh 4.7.5 SIEM in Docker Compose. Vault's AWS secrets engine issues short-lived IAM users on request. Wazuh reads the host's auth log and, through an S3 bucket, AWS CloudTrail.</p><p>I wrote five custom Wazuh rules and ran three simulations on the host: an SSH username spray, a run of unauthorised sudo commands and Vault credential requests. They produced 33 alerts, mapped to MITRE ATT&amp;CK: T1110 for password guessing and spraying, T1548.003 for sudo abuse, and T1078.004 and T1098 for IAM user creation. Separately I checked that a Vault-issued IAM user was deleted when its 900 second lease expired and when I revoked it.</p><p class="limits">This is a lab rather than a real attack: everything ran from localhost on one host, and CloudTrail takes 5 to 15 minutes to deliver events, so those alerts are not instant. I wrote the incident-response runbook but have not yet run it against the live alerts. Wazuh uses its default credentials and Vault's unseal key sits on the host, so a production setup would handle both differently.</p>
               <p class="project-stack">Terraform, HashiCorp Vault, Wazuh, AWS CloudTrail, Docker Compose</p>
             </div>
           </div>
@@ -163,7 +163,7 @@
           <p class="project-hook">Prometheus and Grafana on ECS Fargate, with a dashboard and an alert.</p>
           <div class="project-body">
             <div class="project-text">
-              <p>Terraform builds a VPC with two public subnets, a security group, IAM roles, an ECS cluster and a CloudWatch log group, then runs two Fargate services. Prometheus uses a custom image I built for linux/amd64 and pushed to ECR. Grafana runs the stock image.</p><p>In Grafana I made a three-panel dashboard (total HTTP requests, request rate over 5 minutes and active time series) and an alert rule that fires when the request rate passes 0.5, evaluated every minute. Screenshots of the cluster, the Prometheus targets, the dashboard and the alert are in the repository.</p><p class="limits">Prometheus only scrapes itself, so the dashboard shows Prometheus's own metrics and no application was monitored. Both services have public IPs, with ports 3000 and 9090 open to the internet. That is fine for a short lab and wrong for anything else.</p>
+              <p>Terraform builds a VPC with two public subnets, a security group, IAM roles, an ECS cluster and a CloudWatch log group, then runs two Fargate services. Prometheus uses a custom image I built for linux/amd64 and pushed to ECR. Grafana runs the stock image.</p><p>In Grafana I made a three-panel dashboard (total HTTP requests, request rate over 5 minutes and active time series) and an alert rule that fires when the request rate passes 0.5, evaluated every minute. Screenshots of the cluster, the Prometheus targets, the dashboard and the alert are in the repository.</p><p class="limits">Prometheus only scrapes itself, so the dashboard shows Prometheus's own metrics and no application was monitored. Both services have public IPs, with ports 3000 and 9090 open to the internet. That suits a short lab; a production setup would restrict access.</p>
               <p class="project-stack">Terraform, ECS Fargate, Prometheus, Grafana, ECR</p>
             </div>
           </div>
@@ -175,7 +175,7 @@
           <p class="project-hook">Jenkins to ECR to Argo CD: a GitOps pipeline around a FastAPI test generator.</p>
           <div class="project-body">
             <div class="project-text">
-              <p>The service is a FastAPI app with one real endpoint. POST /generate takes up to 2,000 characters of Python, validates it, limits callers to 5 requests a minute and asks Groq's llama-3.1-8b-instant for a pytest file. The project is mostly the pipeline around it: a Jenkins job runs pytest with a 70% coverage gate, builds a multi-stage Docker image, pushes it to ECR (created with Terraform) tagged with the build number and commit, and commits that tag to a second repository that holds the Helm chart.</p><p>Splitting the repositories is the GitOps part. Jenkins never holds cluster credentials; it only writes an image tag to Git. An Argo CD application watching the chart repository syncs it to a Minikube cluster, where the Deployment pulls from ECR with a pull secret and reads the Groq key from a Kubernetes Secret.</p><p class="limits">The Argo CD application and the cluster were set up by hand outside the two repositories, so the repos show the chart and the CI side but not Argo CD itself.</p>
+              <p>The service is a FastAPI app with one real endpoint. POST /generate takes up to 2,000 characters of Python, validates it, limits callers to 5 requests a minute and asks Groq's llama-3.1-8b-instant for a pytest file. The project is mostly the pipeline around it: a Jenkins job runs pytest with a 70% coverage gate, builds a multi-stage Docker image, pushes it to ECR (created with Terraform) tagged with the build number and commit, and commits that tag to a second repository that holds the Helm chart.</p><p>Keeping the chart in its own repository is how the project applies GitOps. Jenkins does not hold cluster credentials; it only writes an image tag to Git. An Argo CD application watching the chart repository syncs it to a Minikube cluster, where the Deployment pulls from ECR with a pull secret and reads the Groq key from a Kubernetes Secret.</p><p class="limits">The Argo CD application and the cluster were set up by hand outside the two repositories, so the repos show the chart and the CI side but not Argo CD itself.</p>
               <p class="project-stack">FastAPI, Jenkins, Docker, ECR (Terraform), Helm, Argo CD</p>
             </div>
           </div>
@@ -187,7 +187,7 @@
           <p class="project-hook">A Spring Boot service on an Auto Scaling Group that replaces failed servers.</p>
           <div class="project-body">
             <div class="project-text">
-              <p>Terraform builds a VPC across two Availability Zones, an Application Load Balancer with a target group, and an Auto Scaling Group of 2 to 4 t3.micro instances whose user data installs Docker and runs the Spring Boot image. Recovery happens in layers: the Actuator health endpoint, a Docker health check every 30 seconds, ALB health checks that drop a target after 3 failed 30 second checks (about 90 seconds), an ASG that uses those ELB checks to replace the instance, and a target-tracking policy that adds instances at 80% CPU.</p><p>A GitHub Actions workflow builds with Maven, runs the tests, pushes the image to Docker Hub and runs Snyk dependency and image scans. It ran green in February 2026.</p><p class="limits">Two gaps. Snyk runs after the push, so a finding fails the run but does not stop the image being published, and deploying a new image to EC2 is manual. Runs since February fail at the Docker Hub login because the secrets are no longer set.</p>
+              <p>Terraform builds a VPC across two Availability Zones, an Application Load Balancer with a target group, and an Auto Scaling Group of 2 to 4 t3.micro instances whose user data installs Docker and runs the Spring Boot image. Recovery happens in layers: the Actuator health endpoint, a Docker health check every 30 seconds, ALB health checks that drop a target after 3 failed 30 second checks (about 90 seconds), an ASG that uses those ELB checks to replace the instance, and a target-tracking policy that adds instances at 80% CPU.</p><p>A GitHub Actions workflow builds with Maven, runs the tests, pushes the image to Docker Hub and runs Snyk dependency and image scans. It ran green in February 2026.</p><p class="limits">Two things to improve: Snyk runs after the push, so a finding fails the run but does not stop the image being published, and deploying a new image to EC2 is manual. Runs since February stop at the Docker Hub login because the secrets are no longer set.</p>
               <p class="project-stack">Terraform, ALB and Auto Scaling, Spring Boot, GitHub Actions, Snyk</p>
             </div>
           </div>
@@ -199,7 +199,7 @@
           <p class="project-hook">A Node.js Lambda behind API Gateway; the database is not connected yet.</p>
           <div class="project-body">
             <div class="project-text">
-              <p>A Node.js 20 Lambda handles GET and POST /books behind an API Gateway REST API on a prod stage, with CORS enabled and logs going to CloudWatch. I built it to practise mapping the parts of a bookstore API (compute, routing, storage, logging) onto serverless services. The repository keeps the deployment screenshots and an architecture write-up.</p><p>On the Free Tier it costs nothing while idle, because Lambda and API Gateway charge per request. I deleted the AWS resources after testing.</p><p class="limits">It is not a working bookstore yet. The handler keeps three books in an array inside the function, so a POSTed book disappears on the next cold start. I set up a MongoDB Atlas cluster and the mongodb driver is in package.json, but the code never connects to it. Wiring that in is the obvious next step.</p>
+              <p>A Node.js 20 Lambda handles GET and POST /books behind an API Gateway REST API on a prod stage, with CORS enabled and logs going to CloudWatch. I built it to practise mapping the parts of a bookstore API (compute, routing, storage, logging) onto serverless services. The repository keeps the deployment screenshots and an architecture write-up.</p><p>On the Free Tier it costs nothing while idle, because Lambda and API Gateway charge per request. I deleted the AWS resources after testing.</p><p class="limits">It is still a prototype: the handler keeps three books in an array inside the function, so a POSTed book disappears on the next cold start. I set up a MongoDB Atlas cluster and the mongodb driver is in package.json, but the code does not connect to it yet. Connecting it is the next step.</p>
               <p class="project-stack">AWS Lambda, API Gateway, CloudWatch Logs</p>
             </div>
           </div>
@@ -211,7 +211,7 @@
           <p class="project-hook">Flask on Azure App Service sends symptoms to Azure OpenAI and logs to Table Storage.</p>
           <div class="project-body">
             <div class="project-text">
-              <p>A Flask app on Azure App Service (Linux, B1 tier, Gunicorn) takes a free-text symptom description and sends it to an Azure OpenAI gpt-4o deployment. The prompt asks for Urgent Care, Non-Urgent Visit or Self Care plus a short reason, and the app shows the answer. Each symptom and result pair is written to an Azure Table Storage table called triagelogs.</p><p>The point was the cloud wiring, not the medicine. Compute, model and storage are three managed services, and all keys come from App Service configuration, so none are in the repository. A PDF of timestamped console screenshots shows the resources and the app running before I decommissioned them.</p><p class="limits">It is a proof of concept with no authentication, input validation, rate limiting or retries around the model call, and its answers should not be used for real medical decisions.</p>
+              <p>A Flask app on Azure App Service (Linux, B1 tier, Gunicorn) takes a free-text symptom description and sends it to an Azure OpenAI gpt-4o deployment. The prompt asks for Urgent Care, Non-Urgent Visit or Self Care plus a short reason, and the app shows the answer. Each symptom and result pair is written to an Azure Table Storage table called triagelogs.</p><p>I built it to practise wiring the cloud services together. Compute, model and storage are three managed services, and all keys come from App Service configuration, so none are in the repository. A PDF of timestamped console screenshots shows the resources and the app running before I decommissioned them.</p><p class="limits">It is a proof of concept without authentication, input validation, rate limiting or retries around the model call, and its answers are not meant for real medical decisions.</p>
               <p class="project-stack">Azure App Service, Azure OpenAI, Azure Table Storage, Flask</p>
             </div>
           </div>
@@ -224,15 +224,15 @@
     <section class="section wrap" id="terminal" aria-labelledby="terminal-title">
       <div class="sec-bar" aria-hidden="true"><span><b>03</b> / Terminal</span><span class="sec-bar-r">Try the commands</span></div>
       <h2 id="terminal-title">Terminal</h2>
-      <p class="section-note">Poke around. Type <code>help</code>. <code>cat &lt;project name&gt;</code> prints a short write-up instantly; <code>ask &lt;question&gt;</code> sends a detailed question to a small AI that only knows my project write-ups. The suggestions below change on every visit.</p>
+      <p class="section-note">Feel free to explore. Type <code>help</code>. <code>cat &lt;project name&gt;</code> prints a short write-up instantly; <code>ask &lt;question&gt;</code> sends a detailed question to a small AI that only knows my project write-ups. The suggestions below change on every visit.</p>
       <div class="term" id="term" data-ask-url="https://portfolio-ask.sannidhi-sriram.workers.dev">
         <div class="term-bar" aria-hidden="true">
           <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-          <span class="term-title">recruiter@portfolio: zsh</span>
+          <span class="term-title">visitor@portfolio: zsh</span>
         </div>
         <div class="term-screen" id="term-screen" role="log" aria-label="Terminal output" aria-live="polite" tabindex="-1"></div>
         <form class="term-form" id="term-form" autocomplete="off">
-          <label class="term-prompt" for="term-input"><span class="term-host">recruiter@portfolio </span>~ %</label>
+          <label class="term-prompt" for="term-input"><span class="term-host">visitor@portfolio </span>~ %</label>
           <input id="term-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" />
         </form>
       </div>
@@ -434,7 +434,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>© 2026 Sannidhi Durga Pavan Sriram · hosting cost this month: $0.00</p>
+      <p>© 2026 Sannidhi Durga Pavan Sriram · hosted on GitHub Pages at no cost</p>
     </div>
   </footer>
 

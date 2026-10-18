@@ -16,13 +16,13 @@ const DIAGRAMS = {
     repos: [['Repository', 'identity-threat-detection-lab']],
     rows: 4,
     nodes: [
-      n('sim', 0, 0, 'Simulations', 'SSH spray, sudo abuse|JIT credential requests', 'host', 'Three scripts run on the host: an SSH username spray (15 invalid users), four unauthorised sudo commands, and Vault credential requests.', 'Everything came from 127.0.0.1 and a local test user, so this is not a real attack.'),
+      n('sim', 0, 0, 'Simulations', 'SSH spray, sudo abuse|JIT credential requests', 'host', 'Three scripts run on the host: an SSH username spray (15 invalid users), four unauthorised sudo commands, and Vault credential requests.', 'Everything ran from 127.0.0.1 with a local test user, so it simulates an attack rather than reproducing a real one.'),
       n('auth', 0, 1, '/var/log/auth.log', 'read-only bind mount', 'host', 'The host\'s auth log, mounted read-only into the Wazuh Manager container.', 'Wazuh reads it directly instead of through an agent, so alerts show agent ID 000.'),
-      n('vault', 2, 0, 'HashiCorp Vault 1.15', 'AWS secrets engine :8200', 'host', 'Issues short-lived IAM users on request. dev-jit-role leases last 900 seconds, and revoking a lease deleted the IAM user.', 'Single key share, the unseal key and root token sit on the host, and the listener is plain HTTP. A lab, not a pattern to copy.'),
+      n('vault', 2, 0, 'HashiCorp Vault 1.15', 'AWS secrets engine :8200', 'host', 'Issues short-lived IAM users on request. dev-jit-role leases last 900 seconds, and revoking a lease deleted the IAM user.', 'Single key share, the unseal key and root token sit on the host, and the listener is plain HTTP. A production setup would harden all three.'),
       n('iam', 3, 0, 'AWS IAM', 'dynamic 15 minute leases', 'aws', 'Where Vault creates and deletes the temporary users.'),
       n('trail', 3, 1, 'CloudTrail', 'CreateUser, CreateKey', 'aws', 'Records the IAM calls and delivers them to S3.', 'Delivery takes 5 to 15 minutes, so cloud alerts are not instant.'),
       n('s3', 3, 2, 'S3 bucket', 'CloudTrail logs', 'aws', 'Holds the CloudTrail log files until Wazuh picks them up.'),
-      n('mgr', 1, 2, 'Wazuh Manager 4.7.5', 'rules engine|aws-s3 wodle', 'host', 'Runs my five custom rules (100100, 100101, 100200, 100201, 100300) over auth.log and CloudTrail. 33 alerts mapped to MITRE ATT&CK in the live run.', 'Rule 100300 fires on any CreateUser, including the ones Vault makes itself. A real setup would allowlist Vault. Default Wazuh credentials.'),
+      n('mgr', 1, 2, 'Wazuh Manager 4.7.5', 'rules engine|aws-s3 wodle', 'host', 'Runs my five custom rules (100100, 100101, 100200, 100201, 100300) over auth.log and CloudTrail. 33 alerts mapped to MITRE ATT&CK in the live run.', 'Rule 100300 also fires on the users Vault creates itself; a production setup would allowlist Vault. Wazuh still uses its default credentials.'),
       n('idx', 1, 3, 'Wazuh Indexer', 'OpenSearch :9200', 'host', 'Stores the alerts.', 'Single node. Production would cluster the indexer and manager across availability zones.'),
       n('dash', 2, 3, 'Wazuh Dashboard', 'HTTPS :443', 'host', 'Where the alerts are read.'),
     ],
@@ -32,7 +32,7 @@ const DIAGRAMS = {
       e('vault', 'iam', 'creates users', 'Vault calls CreateUser and CreateAccessKey in IAM.'),
       e('iam', 'trail', 'API events', 'Those IAM calls are recorded by CloudTrail.'),
       e('trail', 's3', 'delivery', 'CloudTrail delivers log files to S3, which takes 5 to 15 minutes.'),
-      e('s3', 'mgr', 'wodle poll', 'The aws-s3 wodle polls the bucket every 5 minutes, so cloud alerts are never instant.'),
+      e('s3', 'mgr', 'wodle poll', 'The aws-s3 wodle polls the bucket every 5 minutes, so cloud alerts arrive with a delay.'),
       e('auth', 'mgr', 'bind mount', 'Wazuh Manager reads the log in near real time.'),
       e('mgr', 'idx', 'alerts', 'Matching events become alerts and are indexed.'),
       e('idx', 'dash', 'queries', 'The dashboard queries the indexer.'),
@@ -55,7 +55,7 @@ const DIAGRAMS = {
       n('finds', 3, 0, 'S3 findings', 'one JSON object each', 'aws', 'One object per finding, kept so the Lambda can deduplicate by control and resource.'),
       n('reg', 3, 2, 'S3 risk register', 'risk_register.json + .csv', 'aws', 'Each finding gets an owner and an SLA based on severity.', 'The ISO 27001 and NIST CSF mappings are my own indicative crosswalk, not an official one.'),
       n('dash', 2, 3, 'Flask dashboard', 'Docker Compose', 'host', 'Shows the register and the vendor score.', 'Reads a saved copy of the register, not the live S3 file.'),
-      n('vendor', 0, 3, 'Vendor scoring script', 'fictional vendor|sample questionnaire', 'host', 'Scores a vendor from questionnaire answers and writes a report.', 'The vendor and its answers are invented.'),
+      n('vendor', 0, 3, 'Vendor scoring script', 'fictional vendor|sample questionnaire', 'host', 'Scores a vendor from questionnaire answers and writes a report.', 'The vendor and its answers are fictional.'),
     ],
     edges: [
       e('bad', 'cfg', 'evaluated', 'Config evaluates all four resources.'),
@@ -76,9 +76,9 @@ const DIAGRAMS = {
     rows: 4,
     group: { label: 'VPC, 2 public subnets, ECS Fargate cluster', c0: 2, c1: 2, r0: 0, r1: 2 },
     nodes: [
-      n('user', 0, 1, 'Browser', 'ports 3000 and 9090', 'ext', 'Reaches both services on their public IPs.', 'Both ports are open to the internet. Fine for a short lab, wrong for anything else.'),
+      n('user', 0, 1, 'Browser', 'ports 3000 and 9090', 'ext', 'Reaches both services on their public IPs.', 'Both ports are open to the internet. That suits a short lab; production would restrict them.'),
       n('graf', 2, 0, 'Grafana', 'stock image, :3000', 'host', 'Three-panel dashboard (total HTTP requests, request rate over 5 minutes, active time series) and an alert that fires when the rate passes 0.5, evaluated every minute.'),
-      n('prom', 2, 2, 'Prometheus', 'custom image, :9090', 'host', 'Built for linux/amd64 and pushed to ECR.', 'It only scrapes itself, so the dashboard shows Prometheus\'s own metrics. No application was monitored.'),
+      n('prom', 2, 2, 'Prometheus', 'custom image, :9090', 'host', 'Built for linux/amd64 and pushed to ECR.', 'It scrapes only itself, so the dashboard shows Prometheus\'s own metrics rather than an application\'s.'),
       n('ecr', 3, 2, 'ECR', 'Prometheus image', 'aws', 'Registry for the custom image.'),
       n('cw', 3, 0, 'CloudWatch Logs', 'one log group', 'aws', 'Receives both services\' logs.'),
       n('tf', 2, 3, 'Terraform', 'VPC, SG, IAM, ECS, logs', 'ext', 'Builds the VPC, subnets, security group, IAM roles, ECS cluster and log group, then runs the two Fargate services.'),
@@ -104,11 +104,11 @@ const DIAGRAMS = {
     nodes: [
       n('dev', 0, 0, 'Developer', 'git push', 'ext', 'Pushes code to the app repository.'),
       n('app', 1, 0, 'App repository', 'FastAPI + Jenkinsfile', 'ext', 'A FastAPI service with one real endpoint: POST /generate takes up to 2,000 characters of Python, validates it, limits callers to 5 requests a minute and asks Groq for a pytest file.'),
-      n('jen', 2, 0, 'Jenkins', 'pytest, 70% coverage gate|multi-stage Docker build', 'host', 'Runs the tests, builds the image, pushes it, then commits the new tag to the chart repository. It never holds cluster credentials; it only writes an image tag to Git.'),
+      n('jen', 2, 0, 'Jenkins', 'pytest, 70% coverage gate|multi-stage Docker build', 'host', 'Runs the tests, builds the image, pushes it, then commits the new tag to the chart repository. It does not hold cluster credentials; it only writes an image tag to Git.'),
       n('ecr', 3, 0, 'ECR', 'created with Terraform|tag: build + commit', 'aws', 'Image registry.'),
-      n('chart', 2, 1, 'GitOps chart repo', 'Helm chart + image tag', 'ext', 'The only thing Jenkins touches to deploy. Splitting the repositories is the GitOps part.'),
+      n('chart', 2, 1, 'GitOps chart repo', 'Helm chart + image tag', 'ext', 'The only thing Jenkins touches to deploy. Keeping the chart in its own repository is how the project applies GitOps.'),
       n('argo', 2, 2, 'Argo CD', 'watches the chart repo', 'host', 'Syncs the chart to the cluster whenever the tag changes.', 'Set up by hand outside the two repositories, so the repos show the chart and the CI side but not Argo CD itself.'),
-      n('k8s', 3, 2, 'Minikube cluster', 'Deployment + Secret|ECR pull secret', 'host', 'The Deployment pulls from ECR with a pull secret and reads the Groq key from a Kubernetes Secret.', 'Local Minikube, not a managed cluster.'),
+      n('k8s', 3, 2, 'Minikube cluster', 'Deployment + Secret|ECR pull secret', 'host', 'The Deployment pulls from ECR with a pull secret and reads the Groq key from a Kubernetes Secret.', 'Runs on a local Minikube cluster rather than a managed one.'),
       n('user', 1, 3, 'Caller', 'POST /generate', 'ext', 'Sends Python code, gets a pytest file back.'),
       n('groq', 3, 3, 'Groq API', 'llama-3.1-8b-instant', 'ext', 'Writes the pytest file.'),
     ],
@@ -141,7 +141,7 @@ const DIAGRAMS = {
       n('i2', 2, 2, 'Instance B', 'Docker + Spring Boot|Actuator health', 'host', 'The second instance, in the other Availability Zone.'),
       n('i3', 3, 1, 'Replacement', 'launched by the ASG', 'ghost', 'The Auto Scaling Group uses the load balancer\'s health checks, so an instance that fails them is replaced.', 'How long the replacement takes to boot was not measured.'),
       n('cw', 2, 3, 'CloudWatch CPU', 'target tracking at 80%', 'aws', 'A target-tracking policy adds instances when CPU passes 80%.'),
-      n('hub', 0, 2, 'Docker Hub', 'image registry', 'ext', 'GitHub Actions builds with Maven, runs the tests, pushes the image here and runs Snyk scans.', 'Snyk runs after the push, so a finding fails the run but does not stop the image being published. Deploying a new image to EC2 is manual. Runs since February fail at the Docker Hub login because the secrets are no longer set.'),
+      n('hub', 0, 2, 'Docker Hub', 'image registry', 'ext', 'GitHub Actions builds with Maven, runs the tests, pushes the image here and runs Snyk scans.', 'Snyk runs after the push, so a finding fails the run but does not stop the image being published. Deploying a new image to EC2 is manual. Runs since February stop at the Docker Hub login because the secrets are no longer set.'),
       n('gh', 0, 3, 'GitHub Actions', 'Maven, tests, Snyk', 'ext', 'Ran green in February 2026.'),
     ],
     edges: [
@@ -301,7 +301,7 @@ if (dialog && stage && typeof dialog.showModal === 'function') {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'button';
-      b.textContent = 'Kill Instance A';
+      b.textContent = 'Stop Instance A';
       b.addEventListener('click', kill);
       actions.append(b);
     }
@@ -377,7 +377,7 @@ if (dialog && stage && typeof dialog.showModal === 'function') {
     nodes.i3.classList.add('kind-host', 'is-new');
     edges['alb>i3'].g.classList.remove('is-hidden');
     sfx.done();
-    caption('The replacement is registered and takes traffic. Nobody was paged; the service never fully went down.');
+    caption('The replacement is registered and takes traffic, while Instance B keeps serving requests.');
   }
 
   document.querySelectorAll('[data-diagram]').forEach((btn) =>

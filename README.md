@@ -6,9 +6,9 @@ It is plain HTML, one stylesheet and plain JavaScript modules. There is no build
 
 ## What is on it
 
-- Eight AWS and Azure projects, each with a "what works" and a "limits" paragraph, checked against the code in its repository.
+- Eight AWS and Azure projects, each with a short description and a limits paragraph, checked against the code in its repository.
 - Experience, certifications (with verification links), education and a contact form.
-- Interactive architecture diagrams for five projects (`js/diagrams.js`): click a box for what it does and where it falls short, trace a flow, or kill an instance in the self-healing diagram.
+- Interactive architecture diagrams for five projects (`js/diagrams.js`): click a box for what it does and where it falls short, trace a flow, or stop an instance in the self-healing diagram.
 - A macOS-style terminal (`js/terminal.js`): `help`, `ls`, `cat 6`, `replay wazuh` (the real alerts from the identity lab), and sentences that go to a small AI grounded in the project write-ups.
 - A page rail after PdfCraft's (`js/rail.js`, wide screens only): a ruler down the right edge with a percent marker you can click, drag or use with the keyboard, plus the section names climbing it and peeling off letter by letter. Every section also pins its own bar under the header.
 - A WebGL globe in the hero, a scroll-driven story of the Infosys deployment fixes, a 3D certification ring, and opt-in-by-default UI sounds (toggle in the header).
@@ -56,4 +56,4 @@ The Worker only answers requests from the site's origin and `localhost`, and cap
 
 ## Content rule
 
-A project claim goes on the page only if the repository's code or evidence supports it. Known gaps are written on the page as "Limits".
+Project descriptions stay within what each repository's code or evidence supports, and known limitations are listed under "Limits".

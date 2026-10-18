@@ -89,7 +89,7 @@ if (term) {
   async function ask(q) {
     const url = term.dataset.askUrl;
     if (!url) {
-      print('ask is not connected yet: the Cloudflare Worker has not been deployed. Everything else works.', 'dim');
+      print('Ask is not available right now. The other commands work as usual.', 'dim');
       return;
     }
     const thinking = print('thinking...', 'dim');
@@ -159,7 +159,7 @@ if (term) {
     });
     print('total   ' + ' '.repeat(30) + total);
     print('');
-    print('Real output from the lab run on 20 Sep 2026, sped up. Simulated from 127.0.0.1, not a real attack, and the CloudTrail alerts arrived 5 to 15 minutes late.', 'dim');
+    print('Real output from the lab run on 20 Sep 2026, sped up. Simulated from 127.0.0.1 rather than a real attack; the CloudTrail alerts arrived 5 to 15 minutes later.', 'dim');
     link('docs/evidence/wazuh-alerts.json', REPO + 'identity-threat-detection-lab/blob/HEAD/docs/evidence/wazuh-alerts.json');
     sfx.done();
     live.textContent = 'Replay finished: ' + total + ' alerts across ' + Object.keys(tally).length + ' rules.';
@@ -167,11 +167,11 @@ if (term) {
 
   /* ── sudo hire sannidhi ─────────────────────────────────────────────── */
   async function hire() {
-    print('[sudo] password for recruiter: ********');
+    print('[sudo] password for visitor: ********');
     await wait(700);
-    print('recruiter is not in the sudoers file.  This incident will be reported.', 'err');
+    print('visitor is not in the sudoers file, but you are very welcome here.', 'dim');
     await wait(1000);
-    print('...kidding. Opening the contact form, pre-filled. Nothing is sent until you press Send.', 'ok');
+    print('Opening the contact form, pre-filled. Nothing is sent until you press Send.', 'ok');
     sfx.done();
     const subject = document.getElementById('cf-subject');
     const message = document.getElementById('cf-message');
@@ -197,7 +197,7 @@ if (term) {
       ]);
       print('');
       print('Detailed answers (a small AI that only knows my write-ups):', 'hi');
-      rows([['ask <question>', 'e.g. ask why is the Bookstore API not finished?']]);
+      rows([['ask <question>', 'e.g. ask what are the next steps for the Bookstore API?']]);
       print('');
       print('Anything that is not a command is not sent to the AI. Start with ask for that.', 'dim');
     },
@@ -271,13 +271,13 @@ if (term) {
       if (arg !== 'wazuh' && arg !== 'wazuh --fast') return print('replay what? Try: replay wazuh', 'err');
       await replay(arg.includes('--fast'));
     },
-    ask: (arg) => (arg ? ask(arg) : print('ask what? e.g. ask which project has the biggest gap?', 'err')),
+    ask: (arg) => (arg ? ask(arg) : print('ask what? For example: ask what are the next steps for the Bookstore API?', 'err')),
     sudo(arg) {
       if (/^hire sannidhi$/i.test(arg)) return hire();
-      print('recruiter is not in the sudoers file.  This incident will be reported.', 'err');
+      print('visitor is not in the sudoers file, but you are welcome to try: sudo hire sannidhi', 'dim');
     },
     rm() { print('That command is not available here. Everything on this site is kept in git anyway.', 'dim'); },
-    exit() { print('there is no exit, only #contact.', 'dim'); },
+    exit() { print('Thanks for visiting. You can reach me from the Contact section any time.', 'dim'); },
   };
 
   async function exec(line) {
@@ -287,7 +287,7 @@ if (term) {
     hIndex = history.length;
     const p = print('');
     p.innerHTML = '<span class="t-prompt"></span> <span></span>';
-    p.firstChild.textContent = 'recruiter@portfolio ~ %';
+    p.firstChild.textContent = 'visitor@portfolio ~ %';
     p.lastChild.textContent = line;
     const [cmd, ...rest] = line.split(/\s+/);
     const arg = rest.join(' ');
@@ -323,14 +323,14 @@ if (term) {
 
   /* ── Suggestions: a fresh random set on every page load ─────────────── */
   const ASK = {
-    1: ['How did you detect the SSH spray?', 'Why does rule 100300 fire on Vault\'s own users?'],
-    2: ['How did you handle duplicate findings?', 'Is the ISO 27001 mapping official?'],
-    3: ['What went wrong with the AWS Backup restore?', 'How did the analyst fix the app-down ticket?'],
-    4: ['What does Prometheus actually monitor here?', 'Why is this setup unsafe for production?'],
-    5: ['Why split the app and chart repositories?', 'What is missing from the repos for Argo CD?'],
-    6: ['How long until a failed server is replaced?', 'Why do the CI runs fail now?'],
-    7: ['What stops the bookstore from being finished?', 'Where does a POSTed book go?'],
-    8: ['Which Azure services does the triage app use?', 'Why should this not be used for real medical decisions?'],
+    1: ['How did you detect the SSH spray?', 'How would you tune rule 100300 for Vault\'s own users?'],
+    2: ['How did you handle duplicate findings?', 'How were the ISO 27001 mappings made?'],
+    3: ['What did you check after the AWS Backup restore?', 'How did the analyst fix the app-down ticket?'],
+    4: ['What does Prometheus monitor in this lab?', 'What would you change before using this in production?'],
+    5: ['Why split the app and chart repositories?', 'How was Argo CD set up?'],
+    6: ['How long until a failed server is replaced?', 'What is the current state of the CI runs?'],
+    7: ['What are the next steps for the Bookstore API?', 'Where is a POSTed book stored today?'],
+    8: ['Which Azure services does the triage app use?', 'What are the limits of the triage app?'],
   };
   const SHORT = { 1: 'Identity lab', 2: 'Compliance lab', 3: 'Support sim', 4: 'Observability', 5: 'GitOps', 6: 'Self-healing', 7: 'Bookstore', 8: 'Triage app' };
   const shuffle = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
