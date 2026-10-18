@@ -39,3 +39,12 @@ test('mobile: no sideways scroll and no axe violations', async ({ page }) => {
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
 });
+
+test('bloom QR toggles between the bouquet and the code', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#bloom').scrollIntoViewIfNeeded();
+  await page.locator('#bloom').click();
+  await expect(page.locator('#bloom')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#bloom').click();
+  await expect(page.locator('#bloom')).toHaveAttribute('aria-pressed', 'false');
+});
