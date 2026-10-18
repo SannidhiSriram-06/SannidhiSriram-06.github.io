@@ -1400,6 +1400,7 @@ code {
 .node { cursor: pointer; outline: none; }
 .node rect { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
 .node.kind-aws rect { stroke: var(--accent); }
+.node.kind-cloud rect { stroke: var(--accent); } /* Azure services, the same blue as AWS ones */
 .node.kind-ext rect { stroke: var(--field-line); }
 .node.kind-bad rect { stroke: var(--bad); }
 .node.kind-ghost { opacity: 0; pointer-events: none; }
@@ -1415,6 +1416,7 @@ code {
 .edge.is-on line { stroke: var(--accent); stroke-width: 2.5; }
 .edge.is-failing line { stroke: var(--bad); stroke-dasharray: 5 4; }
 .edge.is-gone { opacity: 0.15; }
+.edge.is-planned line { stroke-dasharray: 3 5; }
 .edge.is-hidden { opacity: 0; }
 
 .edge-label {

@@ -8,7 +8,7 @@ const COLW = 262, ROWH = 112, NW = 190, NH = 68, PADX = 30, PADY = 50;
 
 // n(id, col, row, label, "line one|line two", kind, what it does, where it falls short)
 const n = (id, c, r, label, sub, kind, desc, limit = '') => ({ id, c, r, label, sub, kind, desc, limit });
-const e = (from, to, label, cap) => ({ from, to, label, cap });
+const e = (from, to, label, cap, planned = false) => ({ from, to, label, cap, planned });
 
 const DIAGRAMS = {
   'identity-threat-lab': {
@@ -155,6 +155,95 @@ const DIAGRAMS = {
     ],
     flows: [{ name: 'Send traffic', edges: [['user', 'alb'], ['alb', 'i1'], ['alb', 'i2']] }],
   },
+  'cloud-support-sim': {
+    title: 'Cloud Support Simulation',
+    repos: [['Repository', 'cloud-support-ticket-simulation']],
+    rows: 4,
+    nodes: [
+      n('cust', 0, 1, 'Customer', 'simulated tickets', 'ext', 'A simulated customer who first reports that the app is unreachable and later that a file is missing.', 'I wrote both the reports and the replies, so the customer is invented.'),
+      n('analyst', 1, 1, 'Support analyst', 'scoped, non-admin IAM user', 'host', 'The second of the two roles I played. A least-privilege IAM user: an attempt to create an access key as this user was denied (infra/iam.tf).'),
+      n('vpn', 2, 0, 'AWS Client VPN', 'mutual TLS, Easy-RSA certs', 'aws', 'Reaches the instance\'s private IP. The certificates were made with Easy-RSA.'),
+      n('ssm', 2, 1, 'SSM Session Manager', 'no SSH, no bastion', 'aws', 'The main way in: there is no SSH path and no bastion host.', 'Session logging was not turned on.'),
+      n('logs', 2, 2, 'CloudWatch Logs Insights', 'access.log from the agent', 'aws', 'Showed the app healthy on the host while no requests were arriving, which pointed to the network rather than the application.'),
+      n('sg', 3, 0, 'Security group', 'missing rule found', 'aws', 'Ticket one traced to a missing rule here, and the analyst added it back (infra/security_group.tf).', 'It allows TCP 5000 from anywhere, so this is a support simulation rather than a hardened design.'),
+      n('ec2', 3, 1, 'EC2 t3.micro', 'Flask app, default VPC', 'aws', 'One Amazon Linux 2023 instance running a small Flask app in the default VPC of us-east-1 (infra/ec2.tf).', 'It has a public IP, which suits a simulation but not a production design.'),
+      n('backup', 3, 2, 'AWS Backup', 'daily plan, recovery points', 'aws', 'A daily backup plan (infra/backup.tf). For ticket two the analyst ran an on-demand restore from a recovery point onto a new instance.', 'The job reported COMPLETED, but a file written seconds before the backup was missing, so the restored instance was checked directly before replying to the customer.'),
+      n('kb', 1, 3, 'Write-ups', '2 incident reports, 2 KB articles', 'ext', 'Two incident reports (INC-001 and INC-002), two knowledge-base articles and a customer update, written in plain, non-jargon language.'),
+      n('tf', 3, 3, 'Terraform', 'infra/', 'ext', 'Creates the instance, its security group, IAM roles, a CloudWatch log group and the daily backup plan.'),
+    ],
+    edges: [
+      e('cust', 'analyst', 'reports', 'The customer reports the problem to the support analyst.'),
+      e('analyst', 'vpn', 'private IP', 'The analyst can also reach the instance\'s private IP over the VPN.'),
+      e('analyst', 'ssm', 'session', 'The analyst opens a Session Manager session on the instance.'),
+      e('analyst', 'logs', 'queries logs', 'Logs Insights queries show whether requests are reaching the app.'),
+      e('analyst', 'backup', 'restore', 'For the missing file, the analyst runs an on-demand restore.'),
+      e('analyst', 'kb', 'documents', 'Each ticket ends with an incident report and a knowledge-base article.'),
+      e('vpn', 'ec2', 'mutual TLS', 'Traffic over the VPN reaches the instance\'s private IP.'),
+      e('ssm', 'ec2', 'shell', 'Session Manager gives a shell on the instance without opening SSH.'),
+      e('ec2', 'logs', 'access.log', 'The CloudWatch Agent ships the app\'s access.log to CloudWatch Logs.'),
+      e('ec2', 'sg', 'guarded by', 'The security group controls what can reach the app. This is where the missing rule was.'),
+      e('backup', 'ec2', 'new instance', 'The restore creates a replacement instance.'),
+      e('tf', 'backup', 'provisions', 'Terraform creates the instance, security group, IAM roles, log group and backup plan.'),
+    ],
+    flows: [
+      { name: 'Ticket 1: app is down', edges: [['cust', 'analyst'], ['analyst', 'ssm'], ['ssm', 'ec2'], ['analyst', 'logs'], ['ec2', 'sg'], ['analyst', 'kb']] },
+      { name: 'Ticket 2: file is missing', edges: [['cust', 'analyst'], ['analyst', 'backup'], ['backup', 'ec2'], ['analyst', 'kb']] },
+      { name: 'Private access', edges: [['analyst', 'vpn'], ['vpn', 'ec2']] },
+    ],
+  },
+  'bookstore-api': {
+    title: 'Bookstore Serverless API',
+    repos: [['Repository', 'Bookstore-Microservice-Architecture-on-AWS']],
+    rows: 3,
+    nodes: [
+      n('client', 0, 1, 'API client', 'GET and POST /books', 'ext', 'Sends HTTPS requests to list the books or add one.'),
+      n('apigw', 1, 1, 'API Gateway', 'REST API, prod stage|CORS enabled', 'aws', 'Routes GET and POST /books to the Lambda handler, with CORS enabled.'),
+      n('lambda', 2, 1, 'Lambda handler', 'Node.js 20, index.mjs', 'aws', 'Handles GET (list the books) and POST (add a book) and returns JSON (index.mjs).'),
+      n('books', 3, 0, 'In-memory books', 'array inside the handler', 'host', 'The handler keeps three books in an array inside the function.', 'A POSTed book disappears on the next cold start, so nothing is stored permanently yet.'),
+      n('mongo', 3, 2, 'MongoDB Atlas', 'M0 cluster, planned', 'ext', 'A free M0 cluster I set up as the intended database. The mongodb driver is in package.json.', 'The handler does not connect to it yet. Connecting it is the next step.'),
+      n('logs', 2, 2, 'CloudWatch Logs', 'Lambda logs', 'aws', 'Lambda writes its logs here automatically.'),
+    ],
+    edges: [
+      e('client', 'apigw', 'HTTPS', 'A client calls the API over HTTPS.'),
+      e('apigw', 'lambda', 'invokes', 'API Gateway invokes the Lambda function.'),
+      e('lambda', 'books', 'reads, adds', 'The handler lists or adds books in its in-memory array.'),
+      e('lambda', 'logs', 'logs', 'Lambda logs go to CloudWatch.'),
+      e('lambda', 'mongo', 'planned', 'Planned: the handler would read and write books in MongoDB Atlas. This connection does not exist yet.', true),
+    ],
+    flows: [
+      { name: 'List or add a book', edges: [['client', 'apigw'], ['apigw', 'lambda'], ['lambda', 'books']] },
+      { name: 'Logging', edges: [['lambda', 'logs']] },
+      { name: 'Planned database path', edges: [['lambda', 'mongo']] },
+    ],
+  },
+  'patient-triage': {
+    title: 'Patient Triage on Azure',
+    repos: [['Repository', 'AI-Patient-Triage-System-on-Azure-CSA-Case-Study-']],
+    rows: 3,
+    cols: 3,
+    nodes: [
+      n('user', 0, 1, 'User', 'free-text symptoms', 'ext', 'Describes symptoms in a web form.'),
+      n('form', 1, 0, 'Web form', 'templates/index.html', 'host', 'A simple HTML form that Flask renders.'),
+      n('flask', 1, 1, 'Flask app', 'Python 3.11, Gunicorn', 'host', 'Receives the symptoms, asks the model for a triage level, writes the result to the log and renders the answer (app.py).', 'There is no authentication, input validation, rate limiting or retries around the model call.'),
+      n('appsvc', 1, 2, 'Azure App Service', 'Linux, B1 tier', 'cloud', 'Hosts the Flask app on a single B1 instance. I removed the Azure resources after testing; a PDF of timestamped screenshots is in the repository.', 'One instance, with no autoscaling or high availability.'),
+      n('cfg', 0, 2, 'App Service settings', 'keys as settings', 'ext', 'All keys come from App Service configuration, so none are in the repository.'),
+      n('openai', 2, 1, 'Azure OpenAI', 'gpt-4o, triage-model', 'cloud', 'The prompt asks for Urgent Care, Non-Urgent Visit or Self Care plus a short reason.', 'Its answers are not meant for real medical decisions.'),
+      n('table', 2, 2, 'Azure Table Storage', 'triagelogs table', 'cloud', 'Each symptom and result pair is written here for traceability.'),
+    ],
+    edges: [
+      e('user', 'form', 'symptoms', 'The user enters symptoms in the form.'),
+      e('form', 'flask', 'submits', 'The form submits the symptoms to the Flask app.'),
+      e('flask', 'openai', 'classify', 'Flask sends a structured prompt and gets back a triage level and a short reason.'),
+      e('flask', 'table', 'audit log', 'The symptoms and the result are written to the triagelogs table.'),
+      e('flask', 'user', 'result', 'Flask renders the result back to the user.'),
+      e('appsvc', 'flask', 'hosts', 'App Service runs the app with Gunicorn.'),
+      e('cfg', 'appsvc', 'keys', 'App Service settings supply the endpoint and the keys.'),
+    ],
+    flows: [
+      { name: 'Triage a request', edges: [['user', 'form'], ['form', 'flask'], ['flask', 'openai'], ['flask', 'table'], ['flask', 'user']] },
+      { name: 'Deployment', edges: [['cfg', 'appsvc'], ['appsvc', 'flask']] },
+    ],
+  },
 };
 
 /* ── Geometry ───────────────────────────────────────────────────────────── */
@@ -217,7 +306,7 @@ if (dialog && stage && typeof dialog.showModal === 'function') {
     const d = DIAGRAMS[key];
     titleEl.textContent = d.title + ': architecture';
     const H = PADY + (d.rows - 1) * ROWH + NH + 30;
-    svg = mk('svg', { viewBox: '0 0 ' + (PADX * 2 + 3 * COLW + NW) + ' ' + H, class: 'diagram-svg', role: 'group', 'aria-label': d.title + ' architecture. Select a box for details.' });
+    svg = mk('svg', { viewBox: '0 0 ' + (PADX * 2 + ((d.cols || 4) - 1) * COLW + NW) + ' ' + H, class: 'diagram-svg', role: 'group', 'aria-label': d.title + ' architecture. Select a box for details.' });
     const defs = mk('defs');
     for (const [id, cls] of [['arr', 'arrow'], ['arr-on', 'arrow arrow-on']]) {
       const m = mk('marker', { id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
@@ -239,7 +328,7 @@ if (dialog && stage && typeof dialog.showModal === 'function') {
     d.edges.forEach((ed) => {
       if (!byId[ed.from] || !byId[ed.to]) return;
       const p = edgePath(byId[ed.from], byId[ed.to]);
-      const g = mk('g', { class: 'edge' + (byId[ed.to].kind === 'ghost' ? ' is-hidden' : '') });
+      const g = mk('g', { class: 'edge' + (byId[ed.to].kind === 'ghost' ? ' is-hidden' : '') + (ed.planned ? ' is-planned' : '') });
       const line = mk('line', { x1: p.x1, y1: p.y1, x2: p.x2, y2: p.y2, 'marker-end': 'url(#arr)' });
       g.append(line);
       g.append(mk('text', { x: (p.x1 + p.x2) / 2, y: (p.y1 + p.y2) / 2 - 5, class: 'edge-label' }, ed.label));
@@ -284,7 +373,7 @@ if (dialog && stage && typeof dialog.showModal === 'function') {
     });
     const legend = document.createElement('p');
     legend.className = 'diagram-legend';
-    legend.textContent = 'Outline: black is a server or container, blue is an AWS service, grey is outside the build.';
+    legend.textContent = 'Outline: black is a server or container, blue is a cloud service, grey is outside the build. A dotted arrow is planned, not built.';
     panel.append(cap, detail, links, legend);
     showNode(d.nodes[0].id);
 
@@ -391,6 +480,11 @@ if (dialog && stage && typeof dialog.showModal === 'function') {
   dialog.addEventListener('close', () => { run++; });
 } else {
   // No <dialog> support: open the old static page on its own.
+  // Only the first five have a static page; the others open their repository.
+  const STATIC = ['identity-threat-lab', 'compliance-vendor-risk', 'observability-fargate', 'gitops-ai-testgen', 'self-healing-asg'];
   document.querySelectorAll('[data-diagram]').forEach((btn) =>
-    btn.addEventListener('click', () => window.open('assets/diagrams/' + btn.dataset.diagram + '.html', '_blank', 'noopener')));
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.diagram;
+      window.open(STATIC.includes(key) ? 'assets/diagrams/' + key + '.html' : REPO + DIAGRAMS[key].repos[0][1], '_blank', 'noopener');
+    }));
 }
