@@ -40,7 +40,7 @@ test('mobile: no sideways scroll and no axe violations', async ({ page }) => {
   expect(violations.map((v) => v.id)).toEqual([]);
 });
 
-test('bloom QR toggles between the bouquet and the code', async ({ page }) => {
+test('cloud QR toggles between the cloud and the code', async ({ page }) => {
   await page.goto('/');
   await page.locator('#bloom').scrollIntoViewIfNeeded();
   await page.locator('#bloom').click();
