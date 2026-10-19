@@ -60,7 +60,8 @@
 
   <link rel="preload" href="assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/inter-tight-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 64rem)" />
+  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin
+    media="(min-width: 64rem)" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -91,16 +92,20 @@
   <main id="main">
     <!-- ───────────── Intro ───────────── -->
     <section class="intro wrap" id="about" aria-labelledby="intro-title">
-      <div class="sec-bar" aria-hidden="true"><span><b>01</b> / About</span><span class="sec-bar-r">Cloud, DevOps and SRE</span></div>
+      <div class="sec-bar" aria-hidden="true"><span><b>01</b> / About</span><span class="sec-bar-r">Cloud, DevOps and
+          SRE</span></div>
       <div class="intro-text">
         <h1 id="intro-title">Sannidhi Durga Pavan Sriram</h1>
         <p class="intro-role">Cloud, DevOps and SRE</p>
-        <p class="lede">I'm a final-year B.Tech CSE student at Lovely Professional University (graduating 2027), based in
+        <p class="lede">I'm a final-year B.Tech CSE student at Lovely Professional University (graduating 2027), based
+          in
           Hyderabad.</p>
-        <p class="lede">I build on AWS and Azure: Terraform infrastructure, a Vault and Wazuh detection lab, a Kubernetes
+        <p class="lede">I build on AWS and Azure: Terraform infrastructure, a Vault and Wazuh detection lab, a
+          Kubernetes
           GitOps pipeline and an auto-scaling service that replaces failed servers.</p>
         <p class="intro-status">Open to cloud, DevOps and SRE internships and entry-level roles.</p>
-        <p class="intro-tools">Terraform, AWS, Azure, Kubernetes, Argo CD, Jenkins, Docker, Prometheus, Grafana, Wazuh, Python</p>
+        <p class="intro-tools">Terraform, AWS, Azure, Kubernetes, Argo CD, Jenkins, Docker, Prometheus, Grafana, Wazuh,
+          Python</p>
         <p class="intro-actions">
           <a class="button button-primary" href="assets/media/Sannidhi_Sriram_CV.pdf" download>Download CV (PDF)</a>
           <a class="button" href="#contact">Get in touch</a>
@@ -114,36 +119,70 @@
 
     <!-- ───────────── Projects ───────────── -->
     <section class="section wrap" id="work" aria-labelledby="work-title">
-      <div class="sec-bar" aria-hidden="true"><span><b>02</b> / Projects</span><span class="sec-bar-r">Eight AWS and Azure projects</span></div>
+      <div class="sec-bar" aria-hidden="true"><span><b>02</b> / Projects</span><span class="sec-bar-r">Eight AWS and
+          Azure projects</span></div>
       <h2 id="work-title">Projects</h2>
-      <p class="section-note">I removed every AWS and Azure resource after testing to avoid bills, so each repository holds the
-        screenshots, Terraform and write-ups. Each project also lists its limits. Every project has an interactive architecture diagram.</p>
+      <p class="section-note">I removed every AWS and Azure resource after testing to avoid bills, so each repository
+        holds the
+        screenshots, Terraform and write-ups. Each project also lists its limits. Every project has an interactive
+        architecture diagram.</p>
 
       <article class="project project-featured" id="p1">
-          <p class="project-meta"><span class="project-num">01</span> AWS, us-east-1 · Terraform</p>
-          <h3>Identity Threat Detection and Response Lab</h3>
-          <p class="project-hook">Vault and Wazuh on one AWS host: five custom detection rules, 33 alerts mapped to MITRE ATT&amp;CK.</p>
-          <div class="project-body">
-            <div class="project-text">
-              <p>A single t3.large on AWS, built with Terraform, runs HashiCorp Vault 1.15 and a single-node Wazuh 4.7.5 SIEM in Docker Compose. Vault's AWS secrets engine issues short-lived IAM users on request. Wazuh reads the host's auth log and, through an S3 bucket, AWS CloudTrail.</p><p>I wrote five custom Wazuh rules and ran three simulations on the host: an SSH username spray, a run of unauthorised sudo commands and Vault credential requests. They produced 33 alerts, mapped to MITRE ATT&amp;CK: T1110 for password guessing and spraying, T1548.003 for sudo abuse, and T1078.004 and T1098 for IAM user creation. Separately I checked that a Vault-issued IAM user was deleted when its 900 second lease expired and when I revoked it.</p><p class="limits">This is a lab rather than a real attack: everything ran from localhost on one host, and CloudTrail takes 5 to 15 minutes to deliver events, so those alerts are not instant. I wrote the incident-response runbook but have not yet run it against the live alerts. Wazuh uses its default credentials and Vault's unseal key sits on the host, so a production setup would handle both differently.</p>
-              <p class="project-stack">Terraform, HashiCorp Vault, Wazuh, AWS CloudTrail, Docker Compose</p>
-            </div>
+        <p class="project-meta"><span class="project-num">01</span> AWS, us-east-1 · Terraform</p>
+        <h3>Identity Threat Detection and Response Lab</h3>
+        <p class="project-hook">Vault and Wazuh on one AWS host: five custom detection rules, 33 alerts mapped to MITRE
+          ATT&amp;CK.</p>
+        <div class="project-body">
+          <div class="project-text">
+            <p>A single t3.large on AWS, built with Terraform, runs HashiCorp Vault 1.15 and a single-node Wazuh 4.7.5
+              SIEM in Docker Compose. Vault's AWS secrets engine issues short-lived IAM users on request. Wazuh reads
+              the host's auth log and, through an S3 bucket, AWS CloudTrail.</p>
+            <p>I wrote five custom Wazuh rules and ran three simulations on the host: an SSH username spray, a run of
+              unauthorised sudo commands and Vault credential requests. They produced 33 alerts, mapped to MITRE
+              ATT&amp;CK: T1110 for password guessing and spraying, T1548.003 for sudo abuse, and T1078.004 and T1098
+              for IAM user creation. Separately I checked that a Vault-issued IAM user was deleted when its 900 second
+              lease expired and when I revoked it.</p>
+            <p class="limits">This is a lab rather than a real attack: everything ran from localhost on one host, and
+              CloudTrail takes 5 to 15 minutes to deliver events, so those alerts are not instant. I wrote the
+              incident-response runbook but have not yet run it against the live alerts. Wazuh uses its default
+              credentials and Vault's unseal key sits on the host, so a production setup would handle both differently.
+            </p>
+            <p class="project-stack">Terraform, HashiCorp Vault, Wazuh, AWS CloudTrail, Docker Compose</p>
           </div>
-          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/identity-threat-detection-lab" target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new tab)</span></a><button type="button" class="link-button" data-diagram="identity-threat-lab" data-title="Identity Threat Detection and Response Lab">Architecture diagram</button></p>
-        </article>
+        </div>
+        <p class="project-links"><a href="https://github.com/SannidhiSriram-06/identity-threat-detection-lab"
+            target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new
+              tab)</span></a><button type="button" class="link-button" data-diagram="identity-threat-lab"
+            data-title="Identity Threat Detection and Response Lab">Architecture diagram</button></p>
+      </article>
 
       <ol class="project-list">
         <li class="project" id="p2">
           <p class="project-meta"><span class="project-num">02</span> AWS · Terraform</p>
           <h3>Cloud Compliance and Vendor Risk Lab</h3>
-          <p class="project-hook">Terraform plants four misconfigurations; Config and Security Hub findings become a risk register.</p>
+          <p class="project-hook">Terraform plants four misconfigurations; Config and Security Hub findings become a
+            risk register.</p>
           <div class="project-body">
             <div class="project-text">
-              <p>Terraform deploys four deliberately bad resources: a public S3 bucket, a security group open to SSH from anywhere, an unencrypted EBS volume and an IAM user without MFA. AWS Config and Security Hub, set to the CIS AWS Foundations Benchmark v1.4.0, evaluate them, and two EventBridge rules send failures to a Python Lambda.</p><p>The Lambda writes each finding to S3, merges the duplicates that Config and Security Hub both report, and rebuilds a risk register as JSON and CSV. In the live run it recorded 21 findings, 17 mapped to CIS controls and 4 unmapped, each with an owner and an SLA based on severity. Alongside it, a command-line script scores a fictional vendor from a sample questionnaire and writes a report, and a small Flask dashboard shows the register and the vendor score.</p><p class="limits">The ISO 27001 and NIST CSF mappings are my own indicative crosswalk, not an official one, and the vendor and its answers are invented. The dashboard reads a saved copy of the register, not the live S3 file.</p>
+              <p>Terraform deploys four deliberately bad resources: a public S3 bucket, a security group open to SSH
+                from anywhere, an unencrypted EBS volume and an IAM user without MFA. AWS Config and Security Hub, set
+                to the CIS AWS Foundations Benchmark v1.4.0, evaluate them, and two EventBridge rules send failures to a
+                Python Lambda.</p>
+              <p>The Lambda writes each finding to S3, merges the duplicates that Config and Security Hub both report,
+                and rebuilds a risk register as JSON and CSV. In the live run it recorded 21 findings, 17 mapped to CIS
+                controls and 4 unmapped, each with an owner and an SLA based on severity. Alongside it, a command-line
+                script scores a fictional vendor from a sample questionnaire and writes a report, and a small Flask
+                dashboard shows the register and the vendor score.</p>
+              <p class="limits">The ISO 27001 and NIST CSF mappings are my own indicative crosswalk, not an official
+                one, and the vendor and its answers are invented. The dashboard reads a saved copy of the register, not
+                the live S3 file.</p>
               <p class="project-stack">Terraform, AWS Config, Security Hub, EventBridge, Lambda (Python), Flask</p>
             </div>
           </div>
-          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/cloud-compliance-vendor-risk" target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new tab)</span></a><button type="button" class="link-button" data-diagram="compliance-vendor-risk" data-title="Cloud Compliance and Vendor Risk Lab">Architecture diagram</button></p>
+          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/cloud-compliance-vendor-risk"
+              target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new
+                tab)</span></a><button type="button" class="link-button" data-diagram="compliance-vendor-risk"
+              data-title="Cloud Compliance and Vendor Risk Lab">Architecture diagram</button></p>
         </li>
         <li class="project" id="p3">
           <p class="project-meta"><span class="project-num">03</span> AWS, us-east-1 · Terraform</p>
@@ -151,11 +190,28 @@
           <p class="project-hook">Two support tickets worked end to end on one EC2 instance: a fix and a restore.</p>
           <div class="project-body">
             <div class="project-text">
-              <p>One t3.micro in the default VPC runs a small Flask app. Terraform creates the instance, its security group, IAM roles, a CloudWatch log group and a daily AWS Backup plan. I played two roles: an owner who builds it, and a support analyst with scoped, non-admin permissions (an attempt to create an access key as that user was denied).</p><p>Ticket one, the app is down: the analyst connected through SSM Session Manager, saw the app healthy on the host while CloudWatch Logs Insights showed no requests arriving, traced it to a missing security group rule and added it back. Ticket two, my data is gone: I restored a deleted file from an AWS Backup recovery point onto a new instance. The job reported COMPLETED, but a file written seconds before the backup was missing, so I checked the restored instance directly before writing to the customer. I also set up an AWS Client VPN endpoint with mutual-TLS certificates made with Easy-RSA and reached the instance's private IP over it.</p><p class="limits">The write-ups are two incident reports, two knowledge-base articles and a customer update. It is a simulation: one instance with a public IP in the default VPC, and SSM session logging was not turned on.</p>
-              <p class="project-stack">Terraform, AWS Client VPN, SSM Session Manager, CloudWatch Logs Insights, AWS Backup</p>
+              <p>One t3.micro in the default VPC runs a small Flask app. Terraform creates the instance, its security
+                group, IAM roles, a CloudWatch log group and a daily AWS Backup plan. I played two roles: an owner who
+                builds it, and a support analyst with scoped, non-admin permissions (an attempt to create an access key
+                as that user was denied).</p>
+              <p>Ticket one, the app is down: the analyst connected through SSM Session Manager, saw the app healthy on
+                the host while CloudWatch Logs Insights showed no requests arriving, traced it to a missing security
+                group rule and added it back. Ticket two, my data is gone: I restored a deleted file from an AWS Backup
+                recovery point onto a new instance. The job reported COMPLETED, but a file written seconds before the
+                backup was missing, so I checked the restored instance directly before writing to the customer. I also
+                set up an AWS Client VPN endpoint with mutual-TLS certificates made with Easy-RSA and reached the
+                instance's private IP over it.</p>
+              <p class="limits">The write-ups are two incident reports, two knowledge-base articles and a customer
+                update. It is a simulation: one instance with a public IP in the default VPC, and SSM session logging
+                was not turned on.</p>
+              <p class="project-stack">Terraform, AWS Client VPN, SSM Session Manager, CloudWatch Logs Insights, AWS
+                Backup</p>
             </div>
           </div>
-          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/cloud-support-ticket-simulation" target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new tab)</span></a><button type="button" class="link-button" data-diagram="cloud-support-sim" data-title="Cloud Support Simulation">Architecture diagram</button></p>
+          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/cloud-support-ticket-simulation"
+              target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new
+                tab)</span></a><button type="button" class="link-button" data-diagram="cloud-support-sim"
+              data-title="Cloud Support Simulation">Architecture diagram</button></p>
         </li>
         <li class="project" id="p4">
           <p class="project-meta"><span class="project-num">04</span> AWS, ap-south-1 · Terraform</p>
@@ -163,11 +219,23 @@
           <p class="project-hook">Prometheus and Grafana on ECS Fargate, with a dashboard and an alert.</p>
           <div class="project-body">
             <div class="project-text">
-              <p>Terraform builds a VPC with two public subnets, a security group, IAM roles, an ECS cluster and a CloudWatch log group, then runs two Fargate services. Prometheus uses a custom image I built for linux/amd64 and pushed to ECR. Grafana runs the stock image.</p><p>In Grafana I made a three-panel dashboard (total HTTP requests, request rate over 5 minutes and active time series) and an alert rule that fires when the request rate passes 0.5, evaluated every minute. Screenshots of the cluster, the Prometheus targets, the dashboard and the alert are in the repository.</p><p class="limits">Prometheus only scrapes itself, so the dashboard shows Prometheus's own metrics and no application was monitored. Both services have public IPs, with ports 3000 and 9090 open to the internet. That suits a short lab; a production setup would restrict access.</p>
+              <p>Terraform builds a VPC with two public subnets, a security group, IAM roles, an ECS cluster and a
+                CloudWatch log group, then runs two Fargate services. Prometheus uses a custom image I built for
+                linux/amd64 and pushed to ECR. Grafana runs the stock image.</p>
+              <p>In Grafana I made a three-panel dashboard (total HTTP requests, request rate over 5 minutes and active
+                time series) and an alert rule that fires when the request rate passes 0.5, evaluated every minute.
+                Screenshots of the cluster, the Prometheus targets, the dashboard and the alert are in the repository.
+              </p>
+              <p class="limits">Prometheus only scrapes itself, so the dashboard shows Prometheus's own metrics and no
+                application was monitored. Both services have public IPs, with ports 3000 and 9090 open to the internet.
+                That suits a short lab; a production setup would restrict access.</p>
               <p class="project-stack">Terraform, ECS Fargate, Prometheus, Grafana, ECR</p>
             </div>
           </div>
-          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/observability-fargate" target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new tab)</span></a><button type="button" class="link-button" data-diagram="observability-fargate" data-title="Observability Stack on ECS Fargate">Architecture diagram</button></p>
+          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/observability-fargate" target="_blank"
+              rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new tab)</span></a><button
+              type="button" class="link-button" data-diagram="observability-fargate"
+              data-title="Observability Stack on ECS Fargate">Architecture diagram</button></p>
         </li>
         <li class="project" id="p5">
           <p class="project-meta"><span class="project-num">05</span> Kubernetes (Minikube) · GitOps</p>
@@ -175,11 +243,26 @@
           <p class="project-hook">Jenkins to ECR to Argo CD: a GitOps pipeline around a FastAPI test generator.</p>
           <div class="project-body">
             <div class="project-text">
-              <p>The service is a FastAPI app with one real endpoint. POST /generate takes up to 2,000 characters of Python, validates it, limits callers to 5 requests a minute and asks Groq's llama-3.1-8b-instant for a pytest file. The project is mostly the pipeline around it: a Jenkins job runs pytest with a 70% coverage gate, builds a multi-stage Docker image, pushes it to ECR (created with Terraform) tagged with the build number and commit, and commits that tag to a second repository that holds the Helm chart.</p><p>Keeping the chart in its own repository is how the project applies GitOps. Jenkins does not hold cluster credentials; it only writes an image tag to Git. An Argo CD application watching the chart repository syncs it to a Minikube cluster, where the Deployment pulls from ECR with a pull secret and reads the Groq key from a Kubernetes Secret.</p><p class="limits">The Argo CD application and the cluster were set up by hand outside the two repositories, so the repos show the chart and the CI side but not Argo CD itself.</p>
+              <p>The service is a FastAPI app with one real endpoint. POST /generate takes up to 2,000 characters of
+                Python, validates it, limits callers to 5 requests a minute and asks Groq's llama-3.1-8b-instant for a
+                pytest file. The project is mostly the pipeline around it: a Jenkins job runs pytest with a 70% coverage
+                gate, builds a multi-stage Docker image, pushes it to ECR (created with Terraform) tagged with the build
+                number and commit, and commits that tag to a second repository that holds the Helm chart.</p>
+              <p>Keeping the chart in its own repository is how the project applies GitOps. Jenkins does not hold
+                cluster credentials; it only writes an image tag to Git. An Argo CD application watching the chart
+                repository syncs it to a Minikube cluster, where the Deployment pulls from ECR with a pull secret and
+                reads the Groq key from a Kubernetes Secret.</p>
+              <p class="limits">The Argo CD application and the cluster were set up by hand outside the two
+                repositories, so the repos show the chart and the CI side but not Argo CD itself.</p>
               <p class="project-stack">FastAPI, Jenkins, Docker, ECR (Terraform), Helm, Argo CD</p>
             </div>
           </div>
-          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/ai-test-generator" target="_blank" rel="noopener">App repository<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/SannidhiSriram-06/ai-pytest-generator-gitops" target="_blank" rel="noopener">GitOps chart repository<span class="sr-only"> (opens in a new tab)</span></a><button type="button" class="link-button" data-diagram="gitops-ai-testgen" data-title="AI Test Generator and GitOps Pipeline">Architecture diagram</button></p>
+          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/ai-test-generator" target="_blank"
+              rel="noopener">App repository<span class="sr-only"> (opens in a new tab)</span></a><a
+              href="https://github.com/SannidhiSriram-06/ai-pytest-generator-gitops" target="_blank"
+              rel="noopener">GitOps chart repository<span class="sr-only"> (opens in a new tab)</span></a><button
+              type="button" class="link-button" data-diagram="gitops-ai-testgen"
+              data-title="AI Test Generator and GitOps Pipeline">Architecture diagram</button></p>
         </li>
         <li class="project" id="p6">
           <p class="project-meta"><span class="project-num">06</span> AWS, us-east-1 · Terraform</p>
@@ -187,11 +270,24 @@
           <p class="project-hook">A Spring Boot service on an Auto Scaling Group that replaces failed servers.</p>
           <div class="project-body">
             <div class="project-text">
-              <p>Terraform builds a VPC across two Availability Zones, an Application Load Balancer with a target group, and an Auto Scaling Group of 2 to 4 t3.micro instances whose user data installs Docker and runs the Spring Boot image. Recovery happens in layers: the Actuator health endpoint, a Docker health check every 30 seconds, ALB health checks that drop a target after 3 failed 30 second checks (about 90 seconds), an ASG that uses those ELB checks to replace the instance, and a target-tracking policy that adds instances at 80% CPU.</p><p>A GitHub Actions workflow builds with Maven, runs the tests, pushes the image to Docker Hub and runs Snyk dependency and image scans. It ran green in February 2026.</p><p class="limits">Two things to improve: Snyk runs after the push, so a finding fails the run but does not stop the image being published, and deploying a new image to EC2 is manual. Runs since February stop at the Docker Hub login because the secrets are no longer set.</p>
+              <p>Terraform builds a VPC across two Availability Zones, an Application Load Balancer with a target group,
+                and an Auto Scaling Group of 2 to 4 t3.micro instances whose user data installs Docker and runs the
+                Spring Boot image. Recovery happens in layers: the Actuator health endpoint, a Docker health check every
+                30 seconds, ALB health checks that drop a target after 3 failed 30 second checks (about 90 seconds), an
+                ASG that uses those ELB checks to replace the instance, and a target-tracking policy that adds instances
+                at 80% CPU.</p>
+              <p>A GitHub Actions workflow builds with Maven, runs the tests, pushes the image to Docker Hub and runs
+                Snyk dependency and image scans. It ran green in February 2026.</p>
+              <p class="limits">Two things to improve: Snyk runs after the push, so a finding fails the run but does not
+                stop the image being published, and deploying a new image to EC2 is manual. Runs since February stop at
+                the Docker Hub login because the secrets are no longer set.</p>
               <p class="project-stack">Terraform, ALB and Auto Scaling, Spring Boot, GitHub Actions, Snyk</p>
             </div>
           </div>
-          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/self-healing-microservice" target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new tab)</span></a><button type="button" class="link-button" data-diagram="self-healing-asg" data-title="Self-Healing Java Microservice">Architecture diagram</button></p>
+          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/self-healing-microservice"
+              target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new
+                tab)</span></a><button type="button" class="link-button" data-diagram="self-healing-asg"
+              data-title="Self-Healing Microservice">Architecture diagram</button></p>
         </li>
         <li class="project" id="p7">
           <p class="project-meta"><span class="project-num">07</span> AWS, us-east-1 · Serverless</p>
@@ -199,88 +295,129 @@
           <p class="project-hook">A Node.js Lambda behind API Gateway; the database is not connected yet.</p>
           <div class="project-body">
             <div class="project-text">
-              <p>A Node.js 20 Lambda handles GET and POST /books behind an API Gateway REST API on a prod stage, with CORS enabled and logs going to CloudWatch. I built it to practise mapping the parts of a bookstore API (compute, routing, storage, logging) onto serverless services. The repository keeps the deployment screenshots and an architecture write-up.</p><p>On the Free Tier it costs nothing while idle, because Lambda and API Gateway charge per request. I deleted the AWS resources after testing.</p><p class="limits">It is still a prototype: the handler keeps three books in an array inside the function, so a POSTed book disappears on the next cold start. I set up a MongoDB Atlas cluster and the mongodb driver is in package.json, but the code does not connect to it yet. Connecting it is the next step.</p>
+              <p>A Node.js 20 Lambda handles GET and POST /books behind an API Gateway REST API on a prod stage, with
+                CORS enabled and logs going to CloudWatch. I built it to practise mapping the parts of a bookstore API
+                (compute, routing, storage, logging) onto serverless services. The repository keeps the deployment
+                screenshots and an architecture write-up.</p>
+              <p>On the Free Tier it costs nothing while idle, because Lambda and API Gateway charge per request. I
+                deleted the AWS resources after testing.</p>
+              <p class="limits">It is still a prototype: the handler keeps three books in an array inside the function,
+                so a POSTed book disappears on the next cold start. I set up a MongoDB Atlas cluster and the mongodb
+                driver is in package.json, but the code does not connect to it yet. Connecting it is the next step.</p>
               <p class="project-stack">AWS Lambda, API Gateway, CloudWatch Logs</p>
             </div>
           </div>
-          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/Bookstore-Microservice-Architecture-on-AWS" target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new tab)</span></a><button type="button" class="link-button" data-diagram="bookstore-api" data-title="Bookstore Serverless API">Architecture diagram</button></p>
+          <p class="project-links"><a
+              href="https://github.com/SannidhiSriram-06/Bookstore-Microservice-Architecture-on-AWS" target="_blank"
+              rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new tab)</span></a><button
+              type="button" class="link-button" data-diagram="bookstore-api"
+              data-title="Bookstore Serverless API">Architecture diagram</button></p>
         </li>
         <li class="project" id="p8">
           <p class="project-meta"><span class="project-num">08</span> Azure · Python</p>
           <h3>Patient Triage on Azure</h3>
-          <p class="project-hook">Flask on Azure App Service sends symptoms to Azure OpenAI and logs to Table Storage.</p>
+          <p class="project-hook">Flask on Azure App Service sends symptoms to Azure OpenAI and logs to Table Storage.
+          </p>
           <div class="project-body">
             <div class="project-text">
-              <p>A Flask app on Azure App Service (Linux, B1 tier, Gunicorn) takes a free-text symptom description and sends it to an Azure OpenAI gpt-4o deployment. The prompt asks for Urgent Care, Non-Urgent Visit or Self Care plus a short reason, and the app shows the answer. Each symptom and result pair is written to an Azure Table Storage table called triagelogs.</p><p>I built it to practise wiring the cloud services together. Compute, model and storage are three managed services, and all keys come from App Service configuration, so none are in the repository. A PDF of timestamped console screenshots shows the resources and the app running before I decommissioned them.</p><p class="limits">It is a proof of concept without authentication, input validation, rate limiting or retries around the model call, and its answers are not meant for real medical decisions.</p>
+              <p>A Flask app on Azure App Service (Linux, B1 tier, Gunicorn) takes a free-text symptom description and
+                sends it to an Azure OpenAI gpt-4o deployment. The prompt asks for Urgent Care, Non-Urgent Visit or Self
+                Care plus a short reason, and the app shows the answer. Each symptom and result pair is written to an
+                Azure Table Storage table called triagelogs.</p>
+              <p>I built it to practise wiring the cloud services together. Compute, model and storage are three managed
+                services, and all keys come from App Service configuration, so none are in the repository. A PDF of
+                timestamped console screenshots shows the resources and the app running before I decommissioned them.
+              </p>
+              <p class="limits">It is a proof of concept without authentication, input validation, rate limiting or
+                retries around the model call, and its answers are not meant for real medical decisions.</p>
               <p class="project-stack">Azure App Service, Azure OpenAI, Azure Table Storage, Flask</p>
             </div>
           </div>
-          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/AI-Patient-Triage-System-on-Azure-CSA-Case-Study-" target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new tab)</span></a><button type="button" class="link-button" data-diagram="patient-triage" data-title="Patient Triage on Azure">Architecture diagram</button></p>
+          <p class="project-links"><a
+              href="https://github.com/SannidhiSriram-06/AI-Patient-Triage-System-on-Azure-CSA-Case-Study-"
+              target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new
+                tab)</span></a><button type="button" class="link-button" data-diagram="patient-triage"
+              data-title="Patient Triage on Azure">Architecture diagram</button></p>
         </li>
       </ol>
     </section>
 
     <!-- ───────────── Terminal ───────────── -->
     <section class="section wrap" id="terminal" aria-labelledby="terminal-title">
-      <div class="sec-bar" aria-hidden="true"><span><b>03</b> / Terminal</span><span class="sec-bar-r">Try the commands</span></div>
+      <div class="sec-bar" aria-hidden="true"><span><b>03</b> / Terminal</span><span class="sec-bar-r">Try the
+          commands</span></div>
       <h2 id="terminal-title">Terminal</h2>
-      <p class="section-note">Feel free to explore. Type <code>help</code>. <code>cat &lt;project name&gt;</code> prints a short write-up instantly; <code>ask &lt;question&gt;</code> sends a detailed question to a small AI that only knows my project write-ups. The suggestions below change on every visit.</p>
+      <p class="section-note">Feel free to explore. Type <code>help</code>. <code>cat &lt;project name&gt;</code> prints
+        a short write-up instantly; <code>ask &lt;question&gt;</code> sends a detailed question to a small AI that only
+        knows my project write-ups. The suggestions below change on every visit.</p>
       <div class="term" id="term" data-ask-url="https://portfolio-ask.sannidhi-sriram.workers.dev">
         <div class="term-bar" aria-hidden="true">
           <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
           <span class="term-title">visitor@portfolio: zsh</span>
         </div>
-        <div class="term-screen" id="term-screen" role="log" aria-label="Terminal output" aria-live="polite" tabindex="-1"></div>
+        <div class="term-screen" id="term-screen" role="log" aria-label="Terminal output" aria-live="polite"
+          tabindex="-1"></div>
         <form class="term-form" id="term-form" autocomplete="off">
           <label class="term-prompt" for="term-input"><span class="term-host">visitor@portfolio </span>~ %</label>
-          <input id="term-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" />
+          <input id="term-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off"
+            spellcheck="false" enterkeyhint="send" />
         </form>
       </div>
-      <div class="term-chips" id="term-chips" role="group" aria-label="Suggested commands, different on every visit"></div>
+      <div class="term-chips" id="term-chips" role="group" aria-label="Suggested commands, different on every visit">
+      </div>
       <p class="sr-only" id="term-live" role="status"></p>
     </section>
 
     <!-- ───────────── Experience ───────────── -->
     <section class="section wrap" id="experience" aria-labelledby="experience-title">
-      <div class="sec-bar" aria-hidden="true"><span><b>04</b> / Experience</span><span class="sec-bar-r">Infosys Springboard</span></div>
+      <div class="sec-bar" aria-hidden="true"><span><b>04</b> / Experience</span><span class="sec-bar-r">Infosys
+          Springboard</span></div>
       <h2 id="experience-title">Experience</h2>
       <article class="experience">
         <div class="experience-top">
           <div class="experience-intro">
-        <h3>AI Intern and Cloud Deployment Lead, Infosys Springboard</h3>
-        <p class="project-meta">Remote · February to April 2026 · AI KYC verification system</p>
-        <p>A 25-member team split into ML, web and cloud sub-teams. I led the cloud sub-team and was one of two
-          co-leads, alongside the ML lead, coordinating all three.</p>
-        <p>In sprint 14 I took the system to AWS: the React frontend on S3 static hosting, and the Node.js API and the
-          Flask ML service (three GNN document models) on EC2, both run under PM2. Five deployment defects came up:</p>
+            <h3>AI Intern and Cloud Deployment Lead, Infosys Springboard</h3>
+            <p class="project-meta">Remote · February to April 2026 · AI KYC verification system</p>
+            <p>A 25-member team split into ML, web and cloud sub-teams. I led the cloud sub-team and was one of two
+              co-leads, alongside the ML lead, coordinating all three.</p>
+            <p>In sprint 14 I took the system to AWS: the React frontend on S3 static hosting, and the Node.js API and
+              the
+              Flask ML service (three GNN document models) on EC2, both run under PM2. Five deployment defects came up:
+            </p>
           </div>
-        <figure class="cert-figure">
-          <a href="assets/media/Infosys_Internship_Certification_page-0001.jpg" target="_blank" rel="noopener">
-            <img src="assets/media/Infosys_Internship_Certification_page-0001.jpg" width="1400" height="989" loading="lazy"
-              alt="Infosys Springboard internship certificate for Sannidhi Durga Pavan Sriram" />
-          </a>
-          <figcaption>Internship certificate from Infosys Springboard. <a
-              href="assets/media/Infosys_Internship_Certification_page-0001.jpg" target="_blank" rel="noopener">Open full
-              size<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
-        </figure>
+          <figure class="cert-figure">
+            <a href="assets/media/Infosys_Internship_Certification_page-0001.jpg" target="_blank" rel="noopener">
+              <img src="assets/media/Infosys_Internship_Certification_page-0001.jpg" width="1400" height="989"
+                loading="lazy" alt="Infosys Springboard internship certificate for Sannidhi Durga Pavan Sriram" />
+            </a>
+            <figcaption>Internship certificate from Infosys Springboard. <a
+                href="assets/media/Infosys_Internship_Certification_page-0001.jpg" target="_blank" rel="noopener">Open
+                full
+                size<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+          </figure>
         </div>
         <dl class="defects">
-          <div><dt>Request path</dt>
+          <div>
+            <dt>Request path</dt>
             <dd>The frontend called the ML service directly, bypassing the backend and breaking auth and CORS. I routed
               everything through one backend endpoint.</dd>
           </div>
-          <div><dt>Bind address</dt>
+          <div>
+            <dt>Bind address</dt>
             <dd>The Node.js API listened on 127.0.0.1 only and refused outside connections. I bound it to 0.0.0.0.
             </dd>
           </div>
-          <div><dt>CORS</dt>
+          <div>
+            <dt>CORS</dt>
             <dd>The API only allowed localhost:5173, which blocked the S3-hosted frontend. I added the S3 origin.</dd>
           </div>
-          <div><dt>PM2 interpreter</dt>
+          <div>
+            <dt>PM2 interpreter</dt>
             <dd>PM2 started the ML service with system Python, which crashed on a missing numpy. I pointed PM2 at the
               virtual environment's interpreter.</dd>
           </div>
-          <div><dt>Bad uploads</dt>
+          <div>
+            <dt>Bad uploads</dt>
             <dd>A random non-KYC image could crash the flow. I added a "Non-KYC Document" result path end to end.</dd>
           </div>
         </dl>
@@ -289,7 +426,8 @@
 
     <!-- ───────────── Certifications ───────────── -->
     <section class="section wrap" id="certifications" aria-labelledby="certifications-title">
-      <div class="sec-bar" aria-hidden="true"><span><b>05</b> / Certifications</span><span class="sec-bar-r">Six cloud credentials</span></div>
+      <div class="sec-bar" aria-hidden="true"><span><b>05</b> / Certifications</span><span class="sec-bar-r">Six cloud
+          credentials</span></div>
       <h2 id="certifications-title">Certifications</h2>
       <div class="rank">
         <img src="assets/media/oracle-top500-badge.png" width="96" height="96"
@@ -346,7 +484,8 @@
 
     <!-- ───────────── Education ───────────── -->
     <section class="section wrap" id="education" aria-labelledby="education-title">
-      <div class="sec-bar" aria-hidden="true"><span><b>06</b> / Education</span><span class="sec-bar-r">B.Tech CSE, class of 2027</span></div>
+      <div class="sec-bar" aria-hidden="true"><span><b>06</b> / Education</span><span class="sec-bar-r">B.Tech CSE,
+          class of 2027</span></div>
       <h2 id="education-title">Education</h2>
       <ul class="education">
         <li>
@@ -366,7 +505,8 @@
 
     <!-- ───────────── Contact ───────────── -->
     <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
-      <div class="sec-bar" aria-hidden="true"><span><b>07</b> / Contact</span><span class="sec-bar-r">Open to internships and entry-level roles</span></div>
+      <div class="sec-bar" aria-hidden="true"><span><b>07</b> / Contact</span><span class="sec-bar-r">Open to
+          internships and entry-level roles</span></div>
       <div class="contact-head">
         <div>
           <h2 id="contact-title">Contact</h2>
@@ -380,11 +520,13 @@
       <div class="contact-grid">
         <div class="bizcard">
           <figure class="bloom-fig">
-            <button type="button" class="bloom" id="bloom" aria-pressed="false" aria-label="QR code for my contact card. Press to switch between a cloud and the code.">
+            <button type="button" class="bloom" id="bloom" aria-pressed="false"
+              aria-label="QR code for my contact card. Press to switch between a cloud and the code.">
               <canvas class="bloom-canvas" aria-hidden="true"></canvas>
               <img class="bloom-fallback" src="assets/qr-card.svg" width="208" height="208" alt="" />
             </button>
-            <figcaption class="bloom-hint" id="bloom-hint"><span>Tap the cloud to turn it into a QR code</span></figcaption>
+            <figcaption class="bloom-hint" id="bloom-hint"><span>Tap the cloud to turn it into a QR code</span>
+            </figcaption>
           </figure>
           <a class="bizcard-text" href="card.html">
             <span class="bizcard-name">Sannidhi Durga Pavan Sriram</span>
@@ -395,15 +537,19 @@
         </div>
         <ul class="contact-list">
           <li><span class="contact-label">Email</span>
-            <a href="mailto:sannidhisriram8@gmail.com">sannidhisriram8@gmail.com</a></li>
+            <a href="mailto:sannidhisriram8@gmail.com">sannidhisriram8@gmail.com</a>
+          </li>
           <li><span class="contact-label">LinkedIn</span>
-            <a href="https://www.linkedin.com/in/sannidhi-sriram" target="_blank" rel="noopener">linkedin.com/in/sannidhi-sriram<span
-                class="sr-only"> (opens in a new tab)</span></a></li>
+            <a href="https://www.linkedin.com/in/sannidhi-sriram" target="_blank"
+              rel="noopener">linkedin.com/in/sannidhi-sriram<span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
           <li><span class="contact-label">GitHub</span>
-            <a href="https://github.com/SannidhiSriram-06" target="_blank" rel="noopener">github.com/SannidhiSriram-06<span
-                class="sr-only"> (opens in a new tab)</span></a></li>
+            <a href="https://github.com/SannidhiSriram-06" target="_blank"
+              rel="noopener">github.com/SannidhiSriram-06<span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
           <li><span class="contact-label">Contact card</span>
-            <a href="assets/sannidhi-sriram.vcf" download>Save as .vcf</a></li>
+            <a href="assets/sannidhi-sriram.vcf" download>Save as .vcf</a>
+          </li>
         </ul>
 
         <form action="https://formspree.io/f/maqpenyw" method="POST" id="contact-form" novalidate>
@@ -414,7 +560,8 @@
           </div>
           <div class="field">
             <label for="cf-email">Email</label>
-            <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-err" />
+            <input id="cf-email" name="email" type="email" autocomplete="email" required
+              aria-describedby="cf-email-err" />
             <p class="field-error" id="cf-email-err" hidden></p>
           </div>
           <div class="field">
@@ -449,7 +596,8 @@
     </div>
     <div class="diagram-body">
       <div class="diagram-main">
-        <div class="diagram-stage" id="diagram-stage" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens"></div>
+        <div class="diagram-stage" id="diagram-stage" tabindex="0" role="region"
+          aria-label="Architecture diagram, scrolls sideways on small screens"></div>
         <div class="diagram-actions" id="diagram-actions"></div>
       </div>
       <aside class="diagram-panel" id="diagram-panel" aria-label="Details"></aside>
