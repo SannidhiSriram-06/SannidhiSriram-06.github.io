@@ -11,7 +11,7 @@ It is plain HTML, one stylesheet and plain JavaScript modules. There is no build
 - Interactive architecture diagrams for all eight projects (`js/diagrams.js`): click a box for what it does and where it falls short, trace a flow, or stop an instance in the self-healing diagram.
 - A macOS-style terminal (`js/terminal.js`): `help`, `ls`, `cat 6`, `replay wazuh` (the real alerts from the identity lab), and sentences that go to a small AI grounded in the project write-ups.
 - A page rail after PdfCraft's (`js/rail.js`, wide screens only): a ruler down the right edge with a percent marker you can click, drag or use with the keyboard, plus the section names climbing it and peeling off letter by letter. Every section also pins its own bar under the header.
-- A cloud QR code in the Contact card (`js/bloom.js`): a little cloud above a row of server racks (blinking LEDs, data packets on the cables) whose tiny chips fly into a real, scannable QR code when tapped. One chip per dark module of `assets/qr-matrix.json` (built from `assets/qr-card.svg` by `scripts/build-qr-matrix.mjs`). The idea of an object that turns into a QR code comes from Bloom QR by Ann Nguyen (https://www.bubbbly.com/bloom); the drawing and code are original.
+- A cloud QR code in the Contact card (`js/bloom.js`): a little cloud above a row of server racks (blinking LEDs, data packets on the cables) whose tiny chips fly into a real, scannable QR code when tapped. One chip per dark module of `assets/qr-matrix.json` (built from `assets/qr-card.svg` by `scripts/build-qr-matrix.mjs`).
 - A WebGL globe in the hero, a scroll-driven story of the Infosys deployment fixes, a 3D certification ring, and opt-in-by-default UI sounds (toggle in the header).
 
 ## Run it locally
