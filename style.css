@@ -1331,7 +1331,7 @@ code {
 .t-prompt { color: var(--t-hi); }
 .term-screen a { color: #79b8ff; }
 
-.term-form { display: flex; gap: 0.6rem; padding: 0.2rem 1rem 0.9rem; }
+.term-form { display: flex; align-items: center; gap: 0.6rem; padding: 0.2rem 1rem 0.9rem; }
 .term-prompt { color: var(--t-hi); white-space: nowrap; }
 
 .term-form input {
