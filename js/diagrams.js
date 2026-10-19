@@ -129,7 +129,7 @@ const DIAGRAMS = {
     ],
   },
   'self-healing-asg': {
-    title: 'Self-Healing Java Microservice',
+    title: 'Self-Healing Microservice',
     repos: [['Repository', 'self-healing-microservice']],
     rows: 4,
     group: { label: 'Auto Scaling Group, 2 to 4 t3.micro, 2 Availability Zones', c0: 2, c1: 3, r0: 0, r1: 2 },
