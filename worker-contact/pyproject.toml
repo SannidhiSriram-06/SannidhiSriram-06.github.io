@@ -1,0 +1,14 @@
+[project]
+name = "portfolio-contact"
+version = "0.1.0"
+description = "Validation gateway in front of the portfolio contact form"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["workers-py", "workers-runtime-sdk", "pytest", "pytest-asyncio"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+markers = ["live: calls the real Groq API (set LIVE_GROQ=1)"]

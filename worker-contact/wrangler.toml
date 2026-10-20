@@ -1,0 +1,10 @@
+name = "portfolio-contact"
+main = "src/entry.py"
+compatibility_flags = ["python_workers"]
+compatibility_date = "2026-10-20"
+
+# GROQ_API_KEY and FORMSPREE_URL are secrets (deploy.sh uploads them from ../.env); they are not listed here.
+[vars]
+ALLOWED_ORIGIN = "https://sannidhisriram-06.github.io"
+MODEL = "openai/gpt-oss-20b"
+CONTACT_EMAIL = "sannidhisriram8@gmail.com"

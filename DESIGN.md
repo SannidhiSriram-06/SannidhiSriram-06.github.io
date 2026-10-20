@@ -74,7 +74,7 @@ Order: **About (hero), Projects, Terminal, Experience, Certifications, Education
 - **Experience:** the Infosys Springboard internship. **The certificate image sits to the right of the intro text** on wide screens (it used to be below and left empty space). Under it is the scroll-driven story of the five deployment defects.
 - **Certifications:** the Oracle Top 500 badge note, then a 3D ring carousel of six credentials with verify links.
 - **Education:** three entries.
-- **Contact:** heading and "I'm in Hyderabad (IST, UTC+5:30)" note, with the small spinning globe at the right of the heading; contact list with business-card QR block on the left, form on the right (Formspree).
+- **Contact:** heading and "I'm in Hyderabad (IST, UTC+5:30)" note, with the small spinning globe at the right of the heading; QR card, written contact info and the form side by side. The form posts to the screening Worker (`worker-contact/`, Python), which checks origin, rate, email (disposable list, MX) and Groq moderation, and only then forwards to Formspree; the browser never talks to Formspree or Groq.
 - Footer: one line, including "hosting cost this month: $0.00".
 
 ### Things he explicitly removed or rejected (do not bring back)
@@ -113,8 +113,8 @@ Breakpoints (rem): **30** tiny header tweak, **40** phone polish (terminal chips
 
 ## 7. Hard technical constraints
 
-- **CSP** (a `<meta>` tag in `index.html`): `script-src 'self'` plus one `sha256` hash for the tiny inline theme script in `<head>`. **Do not edit that inline script's text**, or the hash breaks and the theme flash returns. `style-src 'self'` means **no `style="..."` attributes and no `setAttribute('style')`**; setting `el.style.x` in JS is fine. `connect-src` allows `formspree.io` and `*.workers.dev`. `frame-src 'none'`.
-- No third-party requests at runtime besides the form and the Worker.
+- **CSP** (a `<meta>` tag in `index.html`): `script-src 'self'` plus one `sha256` hash for the tiny inline theme script in `<head>`. **Do not edit that inline script's text**, or the hash breaks and the theme flash returns. `style-src 'self'` means **no `style="..."` attributes and no `setAttribute('style')`**; setting `el.style.x` in JS is fine. `connect-src` and `form-action` allow `*.workers.dev` only. `frame-src 'none'`.
+- No third-party requests at runtime besides the two Workers.
 - Accessibility is tested, not hoped for: `npx playwright test` runs axe in light, dark and at 360px wide, checks for console errors and sideways scroll. **axe also checks text inside `aria-hidden` elements**, so dimmed decorative text still needs real contrast (the cert ring uses a scrim instead of opacity for this reason).
 - `prefers-reduced-motion` must be respected by every animation.
 - Keyboard and screen-reader paths must exist for anything pointer-driven (the rail has keys; the ring has buttons; diagrams have focusable nodes).
@@ -137,6 +137,7 @@ Breakpoints (rem): **30** tiny header tweak, **40** phone polish (terminal chips
 | `js/` | `main.js` (loader), `sfx`, `glass`, `terminal`, `diagrams`, `story`, `carousel`, `hero` (globe), `rail` |
 | `assets/` | `media/` (portrait, CV, certificate, badge), `fonts/`, `vendor/three.module.min.js`, `og-card.png`, `replay.json`, `knowledge.json`, `qr-card.svg`, `sannidhi-sriram.vcf`, old static `diagrams/` (fallback only) |
 | `worker/` | Cloudflare Worker for `ask` (`index.js`, `wrangler.toml`, `deploy.sh`) |
+| `worker-contact/` | Python Worker that screens contact-form messages (`src/gateway.py` logic, `src/entry.py` glue, bundled disposable-domain list, `tests/`, `deploy.sh`); refresh the list with `python3 scripts/update_disposable.py` |
 | `scripts/` | `build-knowledge.mjs` (nightly), `build-replay.mjs` (one-off from the lab's evidence file), `repos.mjs` |
 | `.github/workflows/` | `nightly.yml` (knowledge rebuild), `ci.yml` (Lighthouse and axe/screenshots) |
 | `tests/`, `playwright.config.js`, `lighthouserc.json` | checks |

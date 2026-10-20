@@ -21,3 +21,10 @@ context.md
 .wrangler/
 test-results/
 playwright-report/
+
+# Python Worker tooling
+worker-contact/.venv*/
+worker-contact/python_modules/
+worker-contact/pylock.toml
+__pycache__/
+.pytest_cache/

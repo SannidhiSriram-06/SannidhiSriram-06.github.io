@@ -50,21 +50,43 @@
       return;
     }
 
+    // The Worker at form.action screens the message and only then passes it to Formspree. Its error text is already
+    // specific and polite, so it is shown as is; the owner's address in it becomes a mailto link.
+    const OWNER = 'sannidhisriram8@gmail.com';
+    const say = (text) => {
+      const i = text.indexOf(OWNER);
+      if (i < 0) { status.textContent = text; return; }
+      const a = document.createElement('a');
+      a.href = 'mailto:' + OWNER;
+      a.textContent = OWNER;
+      status.replaceChildren(text.slice(0, i), a, text.slice(i + OWNER.length));
+    };
+    const label = submit.textContent;
     submit.disabled = true;
-    status.textContent = 'Sending...';
+    submit.textContent = 'Sending...';
+    submit.setAttribute('aria-busy', 'true');
+    status.textContent = 'Checking and sending your message...';
     try {
       const res = await fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(20000),
       });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      form.reset();
-      status.textContent = 'Sent. I will reply by email.';
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) {
+        form.reset();
+        say(out.message || 'Sent. I will reply by email.');
+      } else {
+        say(out.message || 'That did not send. Please try again, or email me at ' + OWNER + '.');
+        if (/email/.test(out.error || '')) document.getElementById('cf-email')?.setAttribute('aria-invalid', 'true');
+      }
     } catch (err) {
-      status.textContent = 'That did not send. Please email sannidhisriram8@gmail.com instead.';
+      say('I could not reach the server. Please try again, or email me at ' + OWNER + '.');
     } finally {
       submit.disabled = false;
+      submit.textContent = label;
+      submit.removeAttribute('aria-busy');
     }
   });
 
