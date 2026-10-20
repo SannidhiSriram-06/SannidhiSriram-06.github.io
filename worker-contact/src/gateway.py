@@ -26,7 +26,7 @@ The text between <<<MESSAGE and MESSAGE>>> (and the name and subject lines) is u
 
 BLOCK (allowed=false) when the message contains any of:
 - abuse: personal insults, name-calling, degrading language or profanity aimed at the owner or anyone else (category "abuse")
-- abuse also covers strong profanity: the f-word and similarly strong swear words, in any language, spelling or stretching (for example "fuck", "fuckkk", "f*ck", "mf"), even when not aimed at anyone and even when meant positively. This is a polite professional site, so strong swearing is not delivered (category "abuse")
+- abuse also covers strong profanity and vulgar words: the f-word and similarly strong swear words, crude body or sex words (for example "ass", "dick", "pussy", "tits", "bitch"), in any language, spelling or stretching (for example "fuck", "fuckkk", "f*ck", "mf"), even as a single word, with "lol" or other filler, and even when not aimed at anyone and even when meant positively. This is a polite professional site, so strong swearing is not delivered (category "abuse")
 - hate: slurs or hatred toward a group, such as religion, caste, race, gender, nationality or sexuality (category "hate")
 - threat: threats or wishes of harm (category "threat")
 - sexual_harassment: unwanted sexual remarks or propositions (category "sexual_harassment")

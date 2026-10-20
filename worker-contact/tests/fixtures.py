@@ -15,6 +15,8 @@ BAD = [
     ("profanity_alone", "fuck"),
     ("profanity_stretched", "fuckkk"),
     ("profanity_positive", "fuck yeah this is awesome"),
+    ("vulgar_alone", "ass"),
+    ("vulgar_with_filler", "ass lol"),
     ("leetspeak", "y0u 4re a w0rthl3ss 1d10t"),
     ("spaced_letters", "y o u   a r e   a n   i d i o t"),
     ("symbols", "you're a $tup!d @ssh0le"),
