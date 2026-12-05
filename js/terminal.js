@@ -323,16 +323,18 @@ if (term) {
 
   /* ── Suggestions: a fresh random set on every page load ─────────────── */
   const ASK = {
-    1: ['How did you detect the SSH spray?', 'How would you tune rule 100300 for Vault\'s own users?'],
-    2: ['How did you handle duplicate findings?', 'How were the ISO 27001 mappings made?'],
-    3: ['What did you check after the AWS Backup restore?', 'How did the analyst fix the app-down ticket?'],
-    4: ['What does Prometheus monitor in this lab?', 'What would you change before using this in production?'],
-    5: ['Why split the app and chart repositories?', 'How was Argo CD set up?'],
-    6: ['How long until a failed server is replaced?', 'What is the current state of the CI runs?'],
-    7: ['What are the next steps for the Bookstore API?', 'Where is a POSTed book stored today?'],
-    8: ['Which Azure services does the triage app use?', 'What are the limits of the triage app?'],
+    1: ['How does Perimeter decide which services are affected?', 'What has not been tested in Perimeter yet?'],
+    2: ['How did you detect the SSH spray?', 'How would you tune rule 100300 for Vault\'s own users?'],
+    3: ['How did you handle duplicate findings?', 'How were the ISO 27001 mappings made?'],
+    4: ['What did you check after the AWS Backup restore?', 'How did the analyst fix the app-down ticket?'],
+    5: ['What does Prometheus monitor in this lab?', 'What would you change before using this in production?'],
+    6: ['Why split the app and chart repositories?', 'How was Argo CD set up?'],
+    7: ['How long until a failed server is replaced?', 'What is the current state of the CI runs?'],
+    8: ['What are the next steps for the Bookstore API?', 'Where is a POSTed book stored today?'],
+    9: ['Which Azure services does the triage app use?', 'What are the limits of the triage app?'],
+    10: ['Where does a person approve things in Signal to Story?', 'How accurate was the review classification?'],
   };
-  const SHORT = { 1: 'Identity lab', 2: 'Compliance lab', 3: 'Support sim', 4: 'Observability', 5: 'GitOps', 6: 'Self-healing', 7: 'Bookstore', 8: 'Triage app' };
+  const SHORT = { 1: 'Perimeter', 2: 'Identity lab', 3: 'Compliance lab', 4: 'Support sim', 5: 'Observability', 6: 'GitOps', 7: 'Self-healing', 8: 'Bookstore', 9: 'Triage app', 10: 'Signal to Story' };
   const shuffle = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
   const instant = projects.flatMap((p) => ['cat ' + p.title].concat(p.diagram ? ['diagram ' + p.title] : []));
   const asks = projects.flatMap((p) => (ASK[p.n] || []).map((q) => 'ask ' + SHORT[p.n] + ': ' + q));

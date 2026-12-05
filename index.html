@@ -8,7 +8,7 @@
     content="default-src 'self'; script-src 'self' 'sha256-nKo76zcTgJ7cS6COEog0be5NjAlF+VynFE1kHt5L5Oo='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.workers.dev; form-action https://*.workers.dev; frame-src 'none'; base-uri 'self'; object-src 'none'" />
   <title>Sannidhi Durga Pavan Sriram | Cloud, DevOps and SRE</title>
   <meta name="description"
-    content="Cloud, DevOps and SRE student engineer based in Hyderabad. Eight AWS and Azure projects built with Terraform, Kubernetes GitOps and detection engineering, six cloud certifications and an Infosys Springboard internship. Open to internships and entry-level roles." />
+    content="Cloud, DevOps and SRE student engineer based in Hyderabad. Ten projects across AWS, Azure, Kubernetes, detection engineering and LLM workflows, six cloud certifications and an Infosys Springboard internship. Open to internships and entry-level roles." />
   <meta name="author" content="Sannidhi Durga Pavan Sriram" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
@@ -119,46 +119,75 @@
 
     <!-- ───────────── Projects ───────────── -->
     <section class="section wrap" id="work" aria-labelledby="work-title">
-      <div class="sec-bar" aria-hidden="true"><span><b>02</b> / Projects</span><span class="sec-bar-r">Eight AWS and
-          Azure projects</span></div>
+      <div class="sec-bar" aria-hidden="true"><span><b>02</b> / Projects</span><span class="sec-bar-r">Ten projects</span></div>
       <h2 id="work-title">Projects</h2>
-      <p class="section-note">I removed every AWS and Azure resource after testing to avoid bills, so each repository
-        holds the
+      <p class="section-note">I removed every AWS and Azure resource after testing to avoid bills, so those repositories
+        hold the
         screenshots, Terraform and write-ups. Each project also lists its limits. Every project has an interactive
         architecture diagram.</p>
 
       <article class="project project-featured" id="p1">
-        <p class="project-meta"><span class="project-num">01</span> AWS, us-east-1 · Terraform</p>
-        <h3>Identity Threat Detection and Response Lab</h3>
-        <p class="project-hook">Vault and Wazuh on one AWS host: five custom detection rules, 33 alerts mapped to MITRE
-          ATT&amp;CK.</p>
+        <p class="project-meta"><span class="project-num">01</span> Kubernetes · Team capstone</p>
+        <h3>Perimeter: Incident Triage for Kubernetes</h3>
+        <p class="project-hook">An alert comes in; Perimeter traces the affected services, drafts a root-cause report
+          for review and pages on-call.</p>
         <div class="project-body">
           <div class="project-text">
-            <p>A single t3.large on AWS, built with Terraform, runs HashiCorp Vault 1.15 and a single-node Wazuh 4.7.5
-              SIEM in Docker Compose. Vault's AWS secrets engine issues short-lived IAM users on request. Wazuh reads
-              the host's auth log and, through an S3 bucket, AWS CloudTrail.</p>
-            <p>I wrote five custom Wazuh rules and ran three simulations on the host: an SSH username spray, a run of
-              unauthorised sudo commands and Vault credential requests. They produced 33 alerts, mapped to MITRE
-              ATT&amp;CK: T1110 for password guessing and spraying, T1548.003 for sudo abuse, and T1078.004 and T1098
-              for IAM user creation. Separately I checked that a Vault-issued IAM user was deleted when its 900 second
-              lease expired and when I revoked it.</p>
-            <p class="limits">This is a lab rather than a real attack: everything ran from localhost on one host, and
-              CloudTrail takes 5 to 15 minutes to deliver events, so those alerts are not instant. I wrote the
-              incident-response runbook but have not yet run it against the live alerts. Wazuh uses its default
-              credentials and Vault's unseal key sits on the host, so a production setup would handle both differently.
-            </p>
-            <p class="project-stack">Terraform, HashiCorp Vault, Wazuh, AWS CloudTrail, Docker Compose</p>
+            <p>A self-hosted tool built by a team of six. When a Prometheus alert fires, it follows OpenTelemetry trace
+              links from the alerting service, so only connected services are considered. It compresses their evidence,
+              asks a language model to draft a root-cause report and checks the facts the draft cites. An admin reviews
+              and finalizes it in a React dashboard, and a router pages responders on Telegram.</p>
+            <p>I wrote the version 1 requirements document, and my commits include the live telemetry path, Telegram
+              paging, the dashboard, and the Terraform, Argo CD and Vault setup. The live telemetry path was verified on
+              Minikube.</p>
+            <p class="limits">No accuracy numbers have been measured yet; benchmark runs so far compare mock data with
+              mock data. The checker verifies cited facts, not whether the root cause or next steps are right. Telegram
+              paging has run only against a stand-in server, and the AWS Terraform is validated but not applied. Drafting
+              sends a compressed incident summary to Groq unless a self-hosted model is configured. The next steps are a
+              live fault-injection run and a real deployment.</p>
+            <p class="project-stack">FastAPI, Node.js, React, OpenTelemetry, Prometheus, PostgreSQL, Kubernetes, Helm,
+              Terraform</p>
           </div>
         </div>
-        <p class="project-links"><a href="https://github.com/SannidhiSriram-06/identity-threat-detection-lab"
+        <p class="project-links"><a href="https://github.com/SannidhiSriram-06/perimeter"
             target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new
-              tab)</span></a><button type="button" class="link-button" data-diagram="identity-threat-lab"
-            data-title="Identity Threat Detection and Response Lab">Architecture diagram</button></p>
+              tab)</span></a><a href="https://github.com/SannidhiSriram-06/perimeter-prd"
+            target="_blank" rel="noopener">Requirements document<span class="sr-only"> (opens in a new
+              tab)</span></a><button type="button" class="link-button" data-diagram="perimeter"
+            data-title="Perimeter: Incident Triage for Kubernetes">Architecture diagram</button></p>
       </article>
 
       <ol class="project-list">
         <li class="project" id="p2">
-          <p class="project-meta"><span class="project-num">02</span> AWS · Terraform</p>
+          <p class="project-meta"><span class="project-num">02</span> AWS, us-east-1 · Terraform</p>
+          <h3>Identity Threat Detection and Response Lab</h3>
+          <p class="project-hook">Vault and Wazuh on one AWS host: five custom detection rules, 33 alerts mapped to MITRE
+            ATT&amp;CK.</p>
+          <div class="project-body">
+            <div class="project-text">
+              <p>A single t3.large on AWS, built with Terraform, runs HashiCorp Vault 1.15 and a single-node Wazuh 4.7.5
+                SIEM in Docker Compose. Vault's AWS secrets engine issues short-lived IAM users on request. Wazuh reads
+                the host's auth log and, through an S3 bucket, AWS CloudTrail.</p>
+              <p>I wrote five custom Wazuh rules and ran three simulations on the host: an SSH username spray, a run of
+                unauthorised sudo commands and Vault credential requests. They produced 33 alerts, mapped to MITRE
+                ATT&amp;CK: T1110 for password guessing and spraying, T1548.003 for sudo abuse, and T1078.004 and T1098
+                for IAM user creation. Separately I checked that a Vault-issued IAM user was deleted when its 900 second
+                lease expired and when I revoked it.</p>
+              <p class="limits">This is a lab rather than a real attack: everything ran from localhost on one host, and
+                CloudTrail takes 5 to 15 minutes to deliver events, so those alerts are not instant. I wrote the
+                incident-response runbook but have not yet run it against the live alerts. Wazuh uses its default
+                credentials and Vault's unseal key sits on the host, so a production setup would handle both differently.
+              </p>
+              <p class="project-stack">Terraform, HashiCorp Vault, Wazuh, AWS CloudTrail, Docker Compose</p>
+            </div>
+          </div>
+          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/identity-threat-detection-lab"
+              target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new
+                tab)</span></a><button type="button" class="link-button" data-diagram="identity-threat-lab"
+              data-title="Identity Threat Detection and Response Lab">Architecture diagram</button></p>
+        </li>
+        <li class="project" id="p3">
+          <p class="project-meta"><span class="project-num">03</span> AWS · Terraform</p>
           <h3>Cloud Compliance and Vendor Risk Lab</h3>
           <p class="project-hook">Terraform plants four misconfigurations; Config and Security Hub findings become a
             risk register.</p>
@@ -184,8 +213,8 @@
                 tab)</span></a><button type="button" class="link-button" data-diagram="compliance-vendor-risk"
               data-title="Cloud Compliance and Vendor Risk Lab">Architecture diagram</button></p>
         </li>
-        <li class="project" id="p3">
-          <p class="project-meta"><span class="project-num">03</span> AWS, us-east-1 · Terraform</p>
+        <li class="project" id="p4">
+          <p class="project-meta"><span class="project-num">04</span> AWS, us-east-1 · Terraform</p>
           <h3>Cloud Support Simulation</h3>
           <p class="project-hook">Two support tickets worked end to end on one EC2 instance: a fix and a restore.</p>
           <div class="project-body">
@@ -213,8 +242,8 @@
                 tab)</span></a><button type="button" class="link-button" data-diagram="cloud-support-sim"
               data-title="Cloud Support Simulation">Architecture diagram</button></p>
         </li>
-        <li class="project" id="p4">
-          <p class="project-meta"><span class="project-num">04</span> AWS, ap-south-1 · Terraform</p>
+        <li class="project" id="p5">
+          <p class="project-meta"><span class="project-num">05</span> AWS, ap-south-1 · Terraform</p>
           <h3>Observability Stack on ECS Fargate</h3>
           <p class="project-hook">Prometheus and Grafana on ECS Fargate, with a dashboard and an alert.</p>
           <div class="project-body">
@@ -237,8 +266,8 @@
               type="button" class="link-button" data-diagram="observability-fargate"
               data-title="Observability Stack on ECS Fargate">Architecture diagram</button></p>
         </li>
-        <li class="project" id="p5">
-          <p class="project-meta"><span class="project-num">05</span> Kubernetes (Minikube) · GitOps</p>
+        <li class="project" id="p6">
+          <p class="project-meta"><span class="project-num">06</span> Kubernetes (Minikube) · GitOps</p>
           <h3>AI Test Generator and GitOps Pipeline</h3>
           <p class="project-hook">Jenkins to ECR to Argo CD: a GitOps pipeline around a FastAPI test generator.</p>
           <div class="project-body">
@@ -264,8 +293,8 @@
               type="button" class="link-button" data-diagram="gitops-ai-testgen"
               data-title="AI Test Generator and GitOps Pipeline">Architecture diagram</button></p>
         </li>
-        <li class="project" id="p6">
-          <p class="project-meta"><span class="project-num">06</span> AWS, us-east-1 · Terraform</p>
+        <li class="project" id="p7">
+          <p class="project-meta"><span class="project-num">07</span> AWS, us-east-1 · Terraform</p>
           <h3>Self-Healing Microservice</h3>
           <p class="project-hook">A Spring Boot service on an Auto Scaling Group that replaces failed servers.</p>
           <div class="project-body">
@@ -289,8 +318,8 @@
                 tab)</span></a><button type="button" class="link-button" data-diagram="self-healing-asg"
               data-title="Self-Healing Microservice">Architecture diagram</button></p>
         </li>
-        <li class="project" id="p7">
-          <p class="project-meta"><span class="project-num">07</span> AWS, us-east-1 · Serverless</p>
+        <li class="project" id="p8">
+          <p class="project-meta"><span class="project-num">08</span> AWS, us-east-1 · Serverless</p>
           <h3>Bookstore Serverless API</h3>
           <p class="project-hook">A Node.js Lambda behind API Gateway; the database is not connected yet.</p>
           <div class="project-body">
@@ -313,8 +342,8 @@
               type="button" class="link-button" data-diagram="bookstore-api"
               data-title="Bookstore Serverless API">Architecture diagram</button></p>
         </li>
-        <li class="project" id="p8">
-          <p class="project-meta"><span class="project-num">08</span> Azure · Python</p>
+        <li class="project" id="p9">
+          <p class="project-meta"><span class="project-num">09</span> Azure · Python</p>
           <h3>Patient Triage on Azure</h3>
           <p class="project-hook">Flask on Azure App Service sends symptoms to Azure OpenAI and logs to Table Storage.
           </p>
@@ -338,6 +367,30 @@
               target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new
                 tab)</span></a><button type="button" class="link-button" data-diagram="patient-triage"
               data-title="Patient Triage on Azure">Architecture diagram</button></p>
+        </li>
+        <li class="project" id="p10">
+          <p class="project-meta"><span class="project-num">10</span> n8n · LLM workflow</p>
+          <h3>Signal to Story</h3>
+          <p class="project-hook">App reviews become user stories that cite their evidence, after a person approves the
+            themes.</p>
+          <div class="project-body">
+            <div class="project-text">
+              <p>An n8n workflow reads 40 public Google Play reviews of the Medium app, has a language model sort them
+                into nine fixed themes and ranks the themes by count and severity. It then pauses at a form where I tick
+                the themes to keep, and drafts a user story with three acceptance criteria and the review ids behind
+                it.</p>
+              <p>In one real run on 15 November 2026 all 40 reviews were classified, in 64.7 seconds excluding my time at
+                the form. The model's theme matched my own labels on 16 of 20 reviews.</p>
+              <p class="limits">All three drafts contained some invented detail. The id check cannot catch that, so a
+                person needs to read each draft. It is one run on one product with one labeller, and time saved against
+                doing it by hand has not been measured yet.</p>
+              <p class="project-stack">n8n, Python, Groq (gpt-oss-120b), Docker</p>
+            </div>
+          </div>
+          <p class="project-links"><a href="https://github.com/SannidhiSriram-06/signal-to-story"
+            target="_blank" rel="noopener">Repository on GitHub<span class="sr-only"> (opens in a new
+              tab)</span></a><button type="button" class="link-button" data-diagram="signal-to-story"
+            data-title="Signal to Story">Architecture diagram</button></p>
         </li>
       </ol>
     </section>

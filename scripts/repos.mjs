@@ -1,5 +1,8 @@
 export const OWNER = 'SannidhiSriram-06';
 export const REPOS = [
+  'perimeter',
+  'perimeter-prd',
+  'signal-to-story',
   'identity-threat-detection-lab',
   'cloud-compliance-vendor-risk',
   'cloud-support-ticket-simulation',
