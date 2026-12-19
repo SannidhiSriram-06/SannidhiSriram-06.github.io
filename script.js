@@ -1,5 +1,5 @@
-/* Theme toggle, contact form, projects accordion and nav pill.
-   (Diagrams, terminal and the visual extras live in js/.)
+/* Theme toggle, contact form and projects list.
+   (The diagrams live in js/diagrams.js.)
    No global keyboard shortcuts: every control is a normal link or button. */
 
 (() => {
@@ -14,7 +14,7 @@
     root.setAttribute('data-theme', theme);
     if (toggle) {
       const dark = theme === 'dark';
-      toggle.querySelector('.theme-toggle-label').textContent = dark ? 'Light mode' : 'Dark mode';
+      toggle.querySelector('.theme-toggle-label').textContent = dark ? 'Light' : 'Dark';
     }
     if (save) {
       try { localStorage.setItem('theme', theme); } catch (e) { /* private mode: ignore */ }
@@ -90,105 +90,53 @@
     }
   });
 
-  /* ── Projects accordion: one open at a time, nothing removed ───────── */
+  /* ── Projects: one open at a time, first four shown until asked ────── */
+  const list = document.getElementById('project-list');
   const projects = document.querySelectorAll('.project');
-  projects.forEach((p, i) => {
+  projects.forEach((p) => {
     const h3 = p.querySelector('h3');
-    const body = p.querySelector('.project-body');
-    const links = p.querySelector('.project-links');
-    if (!h3 || !body) return;
-    const panel = document.createElement('div');
-    const inner = document.createElement('div');
-    panel.className = 'project-panel';
+    const panel = p.querySelector('.project-panel');
     panel.id = p.id + '-panel';
-    inner.className = 'project-panel-inner';
-    inner.append(body);
-    if (links) inner.append(links);
-    panel.append(inner);
-    p.append(panel);
-
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'project-toggle';
     btn.setAttribute('aria-controls', panel.id);
     btn.append(...h3.childNodes);
     h3.append(btn);
-
     const set = (open) => {
       p.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', String(open));
-      inner.inert = !open;
+      panel.inert = !open;
     };
     p.projectSet = set;
-    set(i === 0);
+    set(false);
     btn.addEventListener('click', () => {
       const open = !p.classList.contains('is-open');
-      projects.forEach((o) => o !== p && o.projectSet?.(false));
+      projects.forEach((o) => o !== p && o.projectSet(false));
       set(open);
     });
   });
-  // Deep links such as #p3 open that project.
+
+  const more = document.getElementById('show-all');
+  const showAll = (all) => {
+    list.classList.toggle('is-short', !all);
+    more.setAttribute('aria-expanded', String(all));
+    more.textContent = all ? 'Show fewer projects' : 'Show all ' + projects.length + ' projects';
+  };
+  if (list && more) {
+    more.hidden = false;
+    showAll(false);
+    more.addEventListener('click', () => showAll(more.getAttribute('aria-expanded') !== 'true'));
+  }
+
+  // Deep links such as #p7 open that project, even one behind "Show all".
   const openFromHash = () => {
     const t = document.getElementById(location.hash.slice(1));
-    if (t?.projectSet) { projects.forEach((o) => o.projectSet?.(o === t)); }
+    if (!t?.projectSet) return;
+    if (!t.offsetParent) showAll(true);
+    projects.forEach((o) => o.projectSet(o === t));
+    t.scrollIntoView();
   };
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
-
-  /* ── Pill nav: sliding indicator follows the section in view ──────── */
-  const nav = document.querySelector('.site-nav');
-  if (nav) {
-    const links = [...nav.querySelectorAll('a[href^="#"]')];
-    const pill = document.createElement('span');
-    pill.className = 'nav-pill';
-    pill.setAttribute('aria-hidden', 'true');
-    nav.prepend(pill);
-
-    const place = (link) => {
-      pill.style.width = link.offsetWidth + 'px';
-      pill.style.transform = 'translateX(' + link.offsetLeft + 'px)';
-    };
-    let current = null;
-    const setActive = (link) => {
-      if (!link || link === current) return;
-      current = link;
-      links.forEach((l) => (l === link ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
-      place(link);
-      // Move only the nav strip; scrollIntoView would also cancel the page's own smooth scroll.
-      nav.scrollLeft = Math.max(0, link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2);
-    };
-
-    let lockUntil = 0;
-    links.forEach((l) => l.addEventListener('click', () => { lockUntil = Date.now() + 900; setActive(l); }));
-    const targets = links.map((l) => document.querySelector(l.getAttribute('href'))).filter(Boolean);
-    const io = new IntersectionObserver((entries) => {
-      if (Date.now() < lockUntil) return;
-      entries.forEach((en) => {
-        if (en.isIntersecting) setActive(links.find((l) => l.hash === '#' + en.target.id));
-      });
-    }, { rootMargin: '-35% 0px -65% 0px' }); // a thin band 35% down the viewport
-    targets.forEach((t) => io.observe(t));
-    window.addEventListener('resize', () => current && place(current));
-    document.fonts?.ready.then(() => { current && place(current); });
-    if (!current) setActive(links[0]);
-    requestAnimationFrame(() => pill.classList.add('is-ready'));
-  }
-
-  /* ── Glass buttons: highlight follows the pointer ─────────────────── */
-  document.querySelectorAll('.button, .theme-toggle').forEach((b) => {
-    b.addEventListener('pointermove', (e) => {
-      const r = b.getBoundingClientRect();
-      b.style.setProperty('--mx', e.clientX - r.left + 'px');
-      b.style.setProperty('--my', e.clientY - r.top + 'px');
-    });
-  });
-
-  /* ── Header height, so the sticky section bars sit right under it ──── */
-  const siteHeader = document.querySelector('.site-header');
-  if (siteHeader) {
-    const setHeaderH = () => root.style.setProperty('--header-h', siteHeader.offsetHeight + 'px');
-    new ResizeObserver(setHeaderH).observe(siteHeader);
-    setHeaderH();
-  }
-
 })();

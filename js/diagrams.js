@@ -1,6 +1,5 @@
 /* Interactive architecture diagrams. Click a box for what it does and where it falls short;
    the buttons send a packet along the real flow. Every claim here comes from the project write-ups. */
-import * as sfx from './sfx.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const REPO = 'https://github.com/SannidhiSriram-06/';
@@ -472,7 +471,6 @@ if (dialog && stage && typeof dialog.showModal === 'function') {
     E.line.setAttribute('marker-end', 'url(#arr-on)');
     caption(E.ed.cap || E.ed.label);
     nodes[from]?.classList.add('is-pulse');
-    sfx.click();
     if (!reduce.matches) {
       const dot = mk('circle', { r: 6, class: 'packet', cx: E.p.x1, cy: E.p.y1 });
       svg.append(dot);
@@ -499,7 +497,7 @@ if (dialog && stage && typeof dialog.showModal === 'function') {
       await travel(a, b);
       await sleep(250);
     }
-    if (my === run) { caption('Done: ' + flow.name + '.'); sfx.done(); }
+    if (my === run) { caption('Done: ' + flow.name + '.'); }
   }
 
   // The ASG story: what really happens in the ~90 seconds after an instance stops answering.
@@ -509,7 +507,6 @@ if (dialog && stage && typeof dialog.showModal === 'function') {
     const alb = edges['alb>i1'], dead = nodes.i1;
     const say = async (s, ms = 1500) => { if (my === run) { caption(s); await sleep(ms); } };
     dead.classList.add('is-dead');
-    sfx.swoosh();
     await say('t = 0 s: Instance A stops answering.');
     alb.g.classList.add('is-failing');
     await say('t = 30 s: health check 1 of 3 fails. The load balancer still sends it traffic.');
@@ -523,7 +520,6 @@ if (dialog && stage && typeof dialog.showModal === 'function') {
     nodes.i3.classList.remove('kind-ghost');
     nodes.i3.classList.add('kind-host', 'is-new');
     edges['alb>i3'].g.classList.remove('is-hidden');
-    sfx.done();
     caption('The replacement is registered and takes traffic, while Instance B keeps serving requests.');
   }
 

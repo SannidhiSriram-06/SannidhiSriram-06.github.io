@@ -7,6 +7,7 @@ for (const theme of ['light', 'dark']) {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     const { violations } = await new AxeBuilder({ page }).analyze();
@@ -24,29 +25,54 @@ for (const [name, size] of [['desktop', { width: 1280, height: 800 }], ['mobile'
   });
 }
 
-test('terminal answers help and replays the lab', async ({ page }) => {
+test('projects: four shown, show all, one open at a time, deep link', async ({ page }) => {
   await page.goto('/');
-  await page.fill('#term-input', 'help');
-  await page.press('#term-input', 'Enter');
-  await expect(page.locator('#term-screen')).toContainText('replay wazuh');
+  await expect(page.locator('.project:visible')).toHaveCount(4);
+  await expect(page.locator('#p1 .project-panel')).toBeHidden();
+  await page.locator('#p1 .project-head').click({ position: { x: 10, y: 10 } });
+  await expect(page.locator('#p1 .project-toggle')).toHaveAttribute('aria-expanded', 'true');
+  await page.locator('#p2 .project-toggle').click();
+  await expect(page.locator('#p1 .project-toggle')).toHaveAttribute('aria-expanded', 'false');
+  await page.locator('#show-all').click();
+  await expect(page.locator('.project:visible')).toHaveCount(10);
+  await page.goto('/#p7');
+  await page.reload();
+  await expect(page.locator('#p7 .project-panel')).toBeVisible();
+});
+
+test('every project opens its architecture diagram', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#show-all').click();
+  for (let i = 1; i <= 10; i++) {
+    await page.locator(`#p${i} .project-toggle`).click();
+    await page.locator(`#p${i} [data-diagram]`).click();
+    await expect(page.locator('#diagram-stage svg')).toBeVisible();
+    await page.locator('#diagram-close').click();
+  }
+});
+
+test('open panels have no axe violations (both themes)', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const theme of ['light', 'dark']) {
+    await page.goto('/');
+    await page.evaluate((t) => localStorage.setItem('theme', t), theme);
+    await page.reload();
+    await page.locator('#show-all').click();
+    await page.locator('#p1 .project-toggle').click();
+    await page.locator('.defects-more summary').click();
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map((v) => v.id + ': ' + v.nodes.map((n) => n.target.join(' ')).join(', '))).toEqual([]);
+  }
 });
 
 test('mobile: no sideways scroll and no axe violations', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.waitForLoadState('networkidle');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
-});
-
-test('cloud QR toggles between the cloud and the code', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#bloom').scrollIntoViewIfNeeded();
-  await page.locator('#bloom').click();
-  await expect(page.locator('#bloom')).toHaveAttribute('aria-pressed', 'true');
-  await page.locator('#bloom').click();
-  await expect(page.locator('#bloom')).toHaveAttribute('aria-pressed', 'false');
 });
 
 // The contact form posts to the screening Worker; its answers are mocked here.
