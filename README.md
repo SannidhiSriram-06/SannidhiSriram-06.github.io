@@ -1,6 +1,6 @@
 # Sannidhi Durga Pavan Sriram: portfolio
 
-Source for <https://sannidhisriram-06.github.io/>, a one-page portfolio for cloud, DevOps and SRE roles.
+Source for <https://sannidhisriram-06.github.io/>: a small chooser at `/`, the cloud, DevOps and SRE portfolio at `/cloud/` and the product management portfolio at `/PM/`.
 
 It is plain HTML, one stylesheet and plain JavaScript modules. There is no build step and no framework; GitHub Pages serves the files as they are.
 
@@ -14,17 +14,19 @@ It is plain HTML, one stylesheet and plain JavaScript modules. There is no build
 ## Run it locally
 
 ```bash
-npx serve .
+npx serve -l 4173 .
 ```
 
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | the page |
+| `index.html` | the chooser at `/` |
+| `cloud/index.html`, `PM/index.html` | the two portfolios |
 | `style.css` | light and dark themes, layout, self-hosted font faces |
 | `script.js` | theme toggle, projects list, contact form |
-| `js/diagrams.js` | the architecture diagrams |
+| `js/diagrams.js` | the architecture diagrams (cloud page) |
+| `js/root.js`, `js/not-found.js` | send old `/#hash` links to `/cloud/` and `/pm` to `/PM/` |
 | `worker/` | the Cloudflare Worker that holds the Groq key for `ask` (not used by the page at present) |
 | `scripts/` | Node scripts: the nightly knowledge-base build and the one-off replay builder |
 | `.github/workflows/` | nightly data refresh, Lighthouse and axe checks |

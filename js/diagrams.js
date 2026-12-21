@@ -539,6 +539,6 @@ if (dialog && stage && typeof dialog.showModal === 'function') {
   document.querySelectorAll('[data-diagram]').forEach((btn) =>
     btn.addEventListener('click', () => {
       const key = btn.dataset.diagram;
-      window.open(STATIC.includes(key) ? 'assets/diagrams/' + key + '.html' : REPO + DIAGRAMS[key].repos[0][1], '_blank', 'noopener');
+      window.open(STATIC.includes(key) ? '/assets/diagrams/' + key + '.html' : REPO + DIAGRAMS[key].repos[0][1], '_blank', 'noopener');
     }));
 }
