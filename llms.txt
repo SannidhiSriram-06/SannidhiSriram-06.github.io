@@ -2,9 +2,8 @@
 
 > Cloud, DevOps and SRE student engineer. B.Tech CSE (minor in Cloud Computing) at Lovely Professional University, graduating 2027. Hyderabad, India. Six cloud certifications and a top-500 placement on Oracle's Race to Certification 2025 leaderboard.
 
-- Portfolio chooser: https://sannidhisriram-06.github.io/
-- Cloud, DevOps and SRE portfolio: https://sannidhisriram-06.github.io/cloud/
-- Product management portfolio: https://sannidhisriram-06.github.io/PM/
+- Portfolio (cloud, DevOps and SRE): https://sannidhisriram-06.github.io/
+- Product management portfolio: https://sannidhisriram-06.github.io/pm/
 - GitHub: https://github.com/SannidhiSriram-06
 - LinkedIn: https://www.linkedin.com/in/sannidhi-sriram
 - Email: sannidhisriram8@gmail.com
@@ -43,7 +42,7 @@ AI Intern and Cloud Deployment Lead, Infosys Springboard (remote, February to Ap
 - Intermediate (MPC), Keshav Smarak Junior College, Hyderabad (2021 to 2023), 77.5%
 - 10th Grade (CBSE Board), Oxford Grammar High School, Hyderabad (2020 to 2021), 84.6%
 
-## Product management portfolio (https://sannidhisriram-06.github.io/PM/)
+## Product management portfolio (https://sannidhisriram-06.github.io/pm/)
 
 Final-year student looking for product management internships and entry-level roles. Three projects, each with limits:
 

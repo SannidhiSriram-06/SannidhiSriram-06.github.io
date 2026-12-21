@@ -14,7 +14,7 @@ Hard facts about how it is built:
 - **Static site on GitHub Pages**, plain HTML, one stylesheet, plain JavaScript. No framework and no build step. Do not add one.
 - **Free tier only.** No cloud bills, ever. The one backend is a free Cloudflare Worker.
 - Fonts and everything else are self-hosted under `assets/`. No CDNs.
-- Three pages: `index.html` (chooser at `/`), `cloud/index.html` (the cloud, DevOps and SRE portfolio, `/cloud/`) and `PM/index.html` (product management, `/PM/`, capital letters: GitHub Pages paths are case sensitive, `404.html` forwards `/pm`), plus `card.html` and `404.html`. They share `style.css` and `script.js` through root-relative paths.
+- Pages: `index.html` (the cloud, DevOps and SRE portfolio, the default at `/`), `pm/index.html` (product management, `/pm/`), `card.html` and `404.html` (which also forwards `/PM/` to `/pm/` and `/cloud/` to `/`). The pages share `style.css` and `script.js` through root-relative paths. A square-cornered **Cloud | PM** switch sits in the header of both pages (current page filled); keep it in sync if a page is added. They share `style.css` and `script.js` through root-relative paths.
 
 ## 2. Voice and content rules
 
@@ -23,7 +23,7 @@ Hard facts about how it is built:
 - First person, short plain sentences, no marketing words.
 - Education wording he chose: "10th Grade (CBSE Board), Oxford Grammar High School" (not "SSC").
 - Link preview text (meta description, `og:`/`twitter:` tags, and the baked-in text of `assets/og-card.png`) is: "AWS and Azure projects and six cloud certifications. Open to internships and entry-level roles." If it changes, re-render the card (1200x630, white, lime left bar, Inter Tight name, Cascadia role and URL) and bump the `?v=` on the image URLs, because chat apps cache previews.
-- Facts that must stay in sync when copy changes: `cloud/index.html`, `PM/index.html`, `llms.txt`, and `assets/knowledge.json` (rebuild with `node scripts/build-knowledge.mjs`; the nightly Action also does it).
+- Facts that must stay in sync when copy changes: `index.html`, `pm/index.html`, `llms.txt`, and `assets/knowledge.json` (rebuild with `node scripts/build-knowledge.mjs`; the nightly Action also does it).
 
 ## 3. Visual direction
 
@@ -42,7 +42,7 @@ Soft grey page with white rounded cards and a **cherry** accent in light; black 
 
 ## 4. Page structure
 
-**`/`** is a chooser: name, portrait, and two cards (cloud, product management) each with a download button. Old `/#p3`-style links are forwarded to `/cloud/#p3` by `js/root.js`. **`/PM/`** has the same layout as the cloud page with its own content: hero "Product management.", a numbers card (8 interviews, 6 user stories, 16 of 20), three projects (Signal to Story, Perimeter as team lead, PitchPulse) each with Limits, the Infosys role from the product side, three certifications and the PM resume in Contact. No diagrams. Its link preview has no image (the card image says cloud); making one is open. The rest of this section describes the cloud page.
+**`/pm/`** has the same layout as the cloud page with its own content: hero "Product management.", a numbers card (8 interviews, 6 user stories, 16 of 20), three projects (Signal to Story, Perimeter as team lead, PitchPulse) each with Limits, the Infosys role from the product side, three certifications and the PM resume in Contact. No diagrams. Its link preview has no image (the card image says cloud). The rest of this section describes the cloud page.
 
 Header (name, five links, theme button), then: **hero** (name as eyebrow, "Cloud, DevOps and SRE." headline, one paragraph, status, CV and contact buttons, portrait card), **overview** (rack pixel art and a numbers card with the tools line), **Projects** (rows in one card; first four shown, "Show all 10"; all closed until clicked, one open at a time; each open row has the text, Limits box, stack, links and diagram button), **Experience** beside **Certifications** (the five defects and the certificate sit in a closed `<details>`), **Education** beside **Contact** (link list and form), footer. A small fixed text index sits on the right above 82.5rem.
 
@@ -85,7 +85,7 @@ Terminal and its AI `ask`, page rail with section names, sticky section bars, ce
 
 | Path | What |
 | --- | --- |
-| `index.html`, `cloud/index.html`, `PM/index.html`, `style.css`, `script.js` | the pages, all styles, core behaviour |
+| `index.html`, `index.html`, `pm/index.html`, `style.css`, `script.js` | the pages, all styles, core behaviour |
 | `js/diagrams.js` | architecture diagrams |
 | `assets/` | `media/`, `fonts/`, `icons/`, `og-card.png`, `sannidhi-sriram.vcf`, `qr-card.svg`, old static `diagrams/` (fallback), `knowledge.json` and `replay.json` (unused by the page) |
 | `worker/` | Cloudflare Worker for `ask` (unused by the page) |
@@ -96,7 +96,6 @@ Terminal and its AI `ask`, page rail with section names, sticky section bars, ce
 
 - Not tried on a real phone or in iOS Safari (the 100dvh diagram dialog is untested there; the scroll reveal only runs in browsers with `animation-timeline`).
 - The CI workflows have only been seen running for the nightly job; the "Checks" workflow result on GitHub has not been reviewed.
-- `assets/og-card.png` still uses the old lime look, and only the cloud page uses it; `/` and `/PM/` have no preview image.
+- `assets/og-card.png` still uses the old lime look, and only the cloud page uses it; `/pm/` has no preview image.
 - PitchPulse has no live app link on the PM page (I could not find the address); add it if it is still running.
-- The CV addresses printed on his PDFs point at `/`, which is now the chooser.
 - The CVs are separate PDFs: `assets/media/Sannidhi_Sriram_CV.pdf` (cloud, DevOps and SRE, the hero button) and `assets/media/Sannidhi_Sriram_PM_Resume.pdf` (product management, linked in Contact). Replaced 2026-12-21 with his new versions. The Infosys team had 9 members (confirmed by him 2026-12-21).

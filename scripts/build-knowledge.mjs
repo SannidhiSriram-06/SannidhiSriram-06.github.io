@@ -23,7 +23,7 @@ const clean = (md) =>
     .replace(/:?-{3,}:?/g, ' ');
 
 // Site text, section by section.
-const html = await readFile('cloud/index.html', 'utf8');
+const html = await readFile('index.html', 'utf8');
 for (const m of html.matchAll(/<section[^>]*id="([^"]+)"[\s\S]*?<\/section>/g)) {
   const seen = new Set();
   const parts = [...m[0].matchAll(/<(h3|p|dt|dd|li)[^>]*>([\s\S]*?)<\/\1>/g)]
