@@ -95,4 +95,4 @@ Terminal and its AI `ask`, page rail with section names, sticky section bars, ce
 - Not tried on a real phone or in iOS Safari (the 100dvh diagram dialog is untested there; the scroll reveal only runs in browsers with `animation-timeline`).
 - The CI workflows have only been seen running for the nightly job; the "Checks" workflow result on GitHub has not been reviewed.
 - `assets/og-card.png` still uses the old lime look.
-- The CV PDF is a separate file and may still use older wording (for example "Secondary School Certificate").
+- The CVs are separate PDFs: `assets/media/Sannidhi_Sriram_CV.pdf` (cloud, DevOps and SRE, the hero button) and `assets/media/Sannidhi_Sriram_PM_Resume.pdf` (product management, linked in Contact). Replaced 2026-12-21 with his new versions. They say the Infosys team had 9 members; the page says 25 (not reconciled).
