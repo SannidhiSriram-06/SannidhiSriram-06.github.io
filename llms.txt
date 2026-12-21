@@ -24,7 +24,7 @@ Each project was checked against its repository, and each lists its limits. AWS 
 
 ## Experience
 
-AI Intern and Cloud Deployment Lead, Infosys Springboard (remote, February to April 2026). Led the cloud sub-team and co-led a 25-member team with the ML lead. Deployed an AI KYC verification system to AWS (React on S3, Node.js API and Flask ML service on EC2 under PM2) and fixed five deployment defects.
+AI Intern and Cloud Deployment Lead, Infosys Springboard (remote, February to April 2026). Led the cloud sub-team and co-led a 9-member team with the ML lead. Deployed an AI KYC verification system to AWS (React on S3, Node.js API and Flask ML service on EC2 under PM2) and fixed five deployment defects.
 
 ## Certifications
 
